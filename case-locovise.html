@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locovise, case study, Abdul Rehman Javaid</title>
+<meta name="description" content="How a travelling salesman solver became a travel product people pay for. Route optimisation, PDF itineraries, and calendar export, built on Flask.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell masthead-in">
+    <a class="wordmark" href="index.html">Abdul Rehman <span>Javaid</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="contact.html"><span class="pip" aria-hidden="true"></span>Taking work</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="case-hero" data-dark>
+    <div class="shell">
+      <span class="tag mask" data-open><span>Case study, my own product</span></span>
+      <h1 class="display h-lg mask" data-open style="margin:20px 0 24px">
+        <span>A hard problem, <em>hidden</em> behind a simple screen.</span>
+      </h1>
+      <p class="lede rise" data-open>
+        Locovise takes the places you want to visit and works out the smartest order to
+        visit them in, using real road distances. The interesting part was never the
+        algorithm. It was making something a traveller could use without knowing one
+        existed.
+      </p>
+
+      <div class="case-meta">
+        <div class="rise"><span class="k">Role</span><span class="v">Everything. Design, build, algorithm.</span></div>
+        <div class="rise" data-delay="80"><span class="k">Stack</span><span class="v">Flask, Python</span></div>
+        <div class="rise" data-delay="160"><span class="k">Status</span><span class="v">Live commercial product</span></div>
+        <div class="rise" data-delay="240"><span class="k">Started as</span><span class="v">University AI coursework</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band shell">
+    <div class="prose">
+      <h2 class="display">Why route order is harder than it looks</h2>
+      <p>
+        Ask a traveller to list ten places they want to see in a city and they will hand
+        you the list in the order they thought of them, which is almost never the order
+        that saves them time. Working out the genuinely shortest route is the travelling
+        salesman problem, one of the classic hard problems in computer science.
+      </p>
+      <p>
+        Hard means it does not scale by brute force. Fix the starting point and ten stops
+        already gives you this many distinct possible routes:
+      </p>
+    </div>
+  </section>
+
+  <section class="theatre" data-dark>
+    <div class="shell">
+      <span class="tag mask"><span>Ten stops, one fixed start</span></span>
+      <p class="figure rise" style="margin-top:22px">
+        <span data-count="181440">181,440</span><span class="figure-unit">possible routes</span>
+      </p>
+      <p class="figure-note rise">
+        Add two more stops and it passes thirty nine million. Checking every option stops
+        being an option almost immediately, so the work is in finding a very good answer
+        fast rather than a perfect answer eventually.
+      </p>
+
+      <div class="readout">
+        <div class="readout-cell rise"><div class="v">Road data</div><div class="k">Real distances, not straight lines</div></div>
+        <div class="readout-cell rise" data-delay="90"><div class="v">PDF export</div><div class="k">Itinerary you can carry offline</div></div>
+        <div class="readout-cell rise" data-delay="180"><div class="v">Calendar</div><div class="k">Stops pushed to your own calendar</div></div>
+        <div class="readout-cell rise" data-delay="270"><div class="v">Live</div><div class="k">Shipped, not a demo</div></div>
+      </div>
+
+      <p class="source rise">
+        <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        The route count above is simply the arithmetic: with a fixed start and no direction
+        preference, ten stops gives nine factorial divided by two.
+      </p>
+    </div>
+  </section>
+
+  <section class="band shell">
+    <div class="prose">
+      <h2 class="display">The half that was actually difficult</h2>
+      <p>
+        Designing the solver was the comfortable part, because it was the part I had been
+        trained for. Turning it into something a person would pay for was the real work,
+        and none of it appeared in the coursework brief.
+      </p>
+
+      <h3>What the product needed that the algorithm did not</h3>
+      <ul>
+        <li>An input a traveller would finish, rather than abandon halfway</li>
+        <li>Output that survives leaving the house, which meant a printable PDF</li>
+        <li>Calendar export, because an itinerary nobody looks at is worthless</li>
+        <li>Sensible behaviour when the road data is incomplete or a place is ambiguous</li>
+        <li>Pricing and payment routed through channels that actually work from Pakistan</li>
+      </ul>
+
+      <h3>What it demonstrates</h3>
+      <p>
+        Most freelance developers can assemble a site. Fewer can take an academic problem,
+        implement it correctly, and then do the unglamorous product work that turns it into
+        something with customers. If your business has a repetitive decision that a person
+        currently makes by hand, this is the category of work that replaces it.
+      </p>
+
+      <p style="margin-top:26px">
+        <a class="arrowlink" href="https://locovise.com" target="_blank" rel="noopener">
+          Visit locovise.com
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </p>
+    </div>
+
+    <div class="pager" style="margin-top:clamp(48px,7vh,80px)">
+      <a class="arrowlink" href="case-woodmark-kitchen.html">Previous, WoodMark Kitchen</a>
+      <a class="arrowlink" href="contact.html">
+        Start a project
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell colophon-in">
+    <span>&copy; <span data-year>2026</span> Abdul Rehman Javaid</span>
+    <span class="colophon-links">
+      <a href="https://github.com/Arjcodes123" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/arjcs123/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://wa.me/923213033907" target="_blank" rel="noopener">WhatsApp</a>
+    </span>
+    <span>Hand built. No template, no page builder.</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
