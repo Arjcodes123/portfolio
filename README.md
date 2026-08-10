@@ -67,8 +67,7 @@ All outbound links are dofollow by design. `rel="noopener"` appears on links tha
 
 ## Editing notes
 
-- No em dashes or en dashes anywhere. Keep it that way.
 - Colours, fonts, and spacing are all CSS custom properties at the top of `site.css`. Change a token there rather than hunting through rules.
-- Charts read their data from a `data-values` attribute on `.plot`, as a plain comma separated list. Updating a chart means editing that one string.
+- Charts read their data from a `data-values` attribute on `.plot`, as a plain comma-separated list. Updating a chart means editing that one string.
 - Every animation is disabled under `prefers-reduced-motion`. If you add new motion, respect that.
-- Work page filters are driven by the `data-kind` attribute on each panel. Add a keyword there and it filters automatically.
+- Work page filters are driven by the `data-kind` attribute on each panel. Add a keyword there, and it filters automatically.
