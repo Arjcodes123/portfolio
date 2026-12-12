@@ -2,16 +2,9 @@
 
 Static site. No build step, no dependencies, no package manager. Every file is served exactly as written.
 
-## Deploy to GitHub Pages
+## Deploy
 
-1. Copy every file in this folder into the root of your Pages repository.
-2. Commit and push to the branch Pages is serving from.
-3. GitHub picks up `404.html` automatically for unknown URLs.
-
-If you use a custom domain, add a `CNAME` file containing just the domain, then update the two places the site hardcodes its address:
-
-- The `<link rel="canonical">` in `index.html`
-- Every `<loc>` in `sitemap.xml`, plus the `Sitemap:` line in `robots.txt`
+Live at https://arjcodes.com on Hostinger (Premium plan). Upload every file in this folder, including `.htaccess`, into `domains/arjcodes.com/public_html`. The canonical link, sitemap and robots.txt already point at arjcodes.com.
 
 ## Files
 
@@ -23,6 +16,7 @@ If you use a custom domain, add a `CNAME` file containing just the domain, then 
 | `case-kitchen-artisan.html` | Client SEO case study, three month growth |
 | `case-woodmark-kitchen.html` | Long term client case study, page one rankings |
 | `case-locovise.html` | Product case study, routing algorithm |
+| `case-learning-platforms.html` | The Learning Club and Sir Sarim's Math Room, websites and LMS |
 | `about.html` | Background and how you work |
 | `contact.html` | Contact routes and project brief prompts |
 | `404.html` | Not found page |
@@ -55,7 +49,7 @@ Always write a real `alt` description. It is an accessibility requirement and th
 
 ## Numbers to refresh
 
-The data on this site is a snapshot taken on 10 August 2026. Diary a quarterly update, because stale numbers are worse than no numbers if a client checks.
+Most data on this site is a snapshot taken on 10 August 2026. The homepage growth section was refreshed on 12 December 2026 from Search Console and Bing Webmaster emails. Diary a quarterly update, because stale numbers are worse than no numbers if a client checks.
 
 - Homepage theatre and Painless Programming case study: citation totals, daily averages, peak day, impressions, indexed pages, backlinks
 - Kitchen Artisan case study: impressions, clicks, click through rate, average position
