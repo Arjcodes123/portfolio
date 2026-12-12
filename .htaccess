@@ -1,3 +1,4 @@
-ErrorDocument 404 /404.html
+# The live server keeps these files in /site, so the error page is addressed from there.
+ErrorDocument 404 /site/404.html
 Options -Indexes
 RedirectMatch 404 /\.git
