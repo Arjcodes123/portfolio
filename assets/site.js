@@ -28,6 +28,21 @@
     if (el.matches(".filter")) window.gtag("event", "work_filter", { filter: el.getAttribute("data-filter") });
   });
 
+  /* The stacked work cards must share one height, or a tall card's title
+     shows above the next one as the stack scrolls away. */
+  var cards = document.querySelectorAll(".stack .card");
+  if (cards.length) {
+    var level = function () {
+      cards.forEach(function (c) { c.style.height = ""; });
+      if (window.innerWidth <= 900) return;
+      var tallest = Math.max.apply(null, Array.prototype.map.call(cards, function (c) { return c.offsetHeight; }));
+      cards.forEach(function (c) { c.style.height = tallest + "px"; });
+    };
+    level();
+    window.addEventListener("resize", level);
+    if (document.fonts) document.fonts.ready.then(level);
+  }
+
   /* Year stamp */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
