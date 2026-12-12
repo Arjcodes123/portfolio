@@ -3,13 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/consent.js?v=2"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPQWWQJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <title>Locovise, case study, Abdul Rehman Javaid</title>
 <meta name="description" content="How a travelling salesman solver became a travel product people pay for. Route optimisation, PDF itineraries, and calendar export, built on Flask.">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<meta property="og:image" content="https://arjcodes.com/assets/share.png">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,6 +59,9 @@
     </div>
   </section>
 
+  <div class="case-shots shell"><figure class="rise"><span class="shot"><span class="shot-bar">locovise.com</span><img src="/assets/shots/locovise.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Locovise home page with a trip planning search box"></span></figure></div>
+
+
   <section class="band shell">
     <div class="prose">
       <h2 class="display">Why route order is harder than it looks</h2>
@@ -65,6 +76,12 @@
         already gives you this many distinct possible routes:
       </p>
     </div>
+  </section>
+
+  <section class="routes shell">
+    <figure class="route rise"><svg viewBox="0 0 420 250" role="img" aria-label="The order you thought of them: a path through eight stops in the order A, E, B, F, C, G, D, H"><path d="M50 190 L290 110 L90 60 L340 200 L170 150 L370 50 L210 40 L230 215" fill="none" stroke="#FF5B35" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="190" r="14" fill="#FFD43B" stroke="#0F0F12" stroke-width="2"/><text x="50" y="195" text-anchor="middle">A</text><circle cx="90" cy="60" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="90" y="65" text-anchor="middle">B</text><circle cx="170" cy="150" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="170" y="155" text-anchor="middle">C</text><circle cx="210" cy="40" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="210" y="45" text-anchor="middle">D</text><circle cx="290" cy="110" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="290" y="115" text-anchor="middle">E</text><circle cx="340" cy="200" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="340" y="205" text-anchor="middle">F</text><circle cx="370" cy="50" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="370" y="55" text-anchor="middle">G</text><circle cx="230" cy="215" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="230" y="220" text-anchor="middle">H</text></svg><figcaption>The order you thought of them</figcaption></figure>
+    <figure class="route rise"><svg viewBox="0 0 420 250" role="img" aria-label="A better order, about 45% shorter: a path through eight stops in the order A, B, D, G, E, F, H, C"><path d="M50 190 L90 60 L210 40 L370 50 L290 110 L340 200 L230 215 L170 150" fill="none" stroke="#2D4BFF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="190" r="14" fill="#FFD43B" stroke="#0F0F12" stroke-width="2"/><text x="50" y="195" text-anchor="middle">A</text><circle cx="90" cy="60" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="90" y="65" text-anchor="middle">B</text><circle cx="170" cy="150" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="170" y="155" text-anchor="middle">C</text><circle cx="210" cy="40" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="210" y="45" text-anchor="middle">D</text><circle cx="290" cy="110" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="290" y="115" text-anchor="middle">E</text><circle cx="340" cy="200" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="340" y="205" text-anchor="middle">F</text><circle cx="370" cy="50" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="370" y="55" text-anchor="middle">G</text><circle cx="230" cy="215" r="14" fill="#fff" stroke="#0F0F12" stroke-width="2"/><text x="230" y="220" text-anchor="middle">H</text></svg><figcaption>A better order, about 45% shorter</figcaption></figure>
+    <p class="routes-note">An illustration with eight made up stops, starting at A. Lengths are straight lines on this drawing.</p>
   </section>
 
   <section class="theatre">
@@ -147,10 +164,11 @@
       <a href="https://www.linkedin.com/in/arjcs123/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://wa.me/923213033907" target="_blank" rel="noopener">WhatsApp</a>
     </span>
+    <span class="colophon-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><button type="button" data-cookie-settings>Cookie settings</button></span>
     <span>Hand built. No template, no page builder.</span>
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 </body>
 </html>

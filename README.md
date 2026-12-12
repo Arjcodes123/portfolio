@@ -21,7 +21,10 @@ Live at https://arjcodes.com on Hostinger (Premium plan). Upload every file in t
 | `contact.html` | Contact routes and project brief prompts |
 | `404.html` | Not found page |
 | `assets/site.css` | All styling |
-| `assets/site.js` | All behaviour |
+| `assets/site.js` | All behaviour and analytics events |
+| `assets/consent.js` | Cookie banner and consent defaults for Google Analytics |
+| `assets/shots/` | Screenshots of the live projects |
+| `privacy.html`, `terms.html` | Legal pages. Update `privacy.html` if the tracking changes |
 | `sitemap.xml`, `robots.txt` | Search engine basics |
 
 ## Screenshot slots to fill

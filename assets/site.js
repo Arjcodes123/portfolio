@@ -12,6 +12,22 @@
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
 
+  /* Analytics events. Google's own measurement covers page views, scrolling and outbound links. */
+  document.addEventListener("click", function (e) {
+    if (typeof window.gtag !== "function") return;
+    var el = e.target.closest("a, button");
+    if (!el) return;
+    var href = el.getAttribute("href") || "";
+    var method = /wa\.me/.test(href) ? "whatsapp" : /^mailto:/.test(href) ? "email" :
+      /linkedin\.com/.test(href) ? "linkedin" : /github\.com/.test(href) ? "github" : "";
+    if (method) window.gtag("event", "contact_click", { method: method, page: location.pathname });
+    var project = el.matches(".card, .panel, .tile") &&
+      (el.getAttribute("data-project") || (el.querySelector("h3, .panel-name") || {}).textContent);
+    if (project) window.gtag("event", "project_click", { project: project.trim() });
+    if (el.matches(".btn")) window.gtag("event", "cta_click", { label: el.textContent.trim().slice(0, 60) });
+    if (el.matches(".filter")) window.gtag("event", "work_filter", { filter: el.getAttribute("data-filter") });
+  });
+
   /* Year stamp */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
