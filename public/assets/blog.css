@@ -1,0 +1,26 @@
+/* Blog pages: list and post. Uses the site's own colours and fonts from site.css. */
+.blog-list .lede{margin:0 0 2.5em}
+.blog-card{padding:1.6em 0;border-top:1px solid var(--line)}
+.blog-card h2{font:800 clamp(1.4rem,2.6vw,2rem)/1.1 var(--display);letter-spacing:-.03em;margin:.2em 0 .4em}
+.blog-card h2 a:hover{color:var(--blue)}
+.blog-card p{color:var(--ink2);max-width:40em}
+.blog-date{font:500 .8rem/1.4 var(--mono);color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.blog-back{margin-bottom:1.2em;font-weight:600}
+.blog-back a::before{content:"\2190  "}
+.blog-back a:hover{color:var(--blue)}
+.blog-post h1{margin-bottom:.3em}
+.blog-cover{width:100%;border-radius:18px;margin:1.6em 0 2em;border:1px solid var(--line)}
+.blog-body{margin-top:1.6em}
+.blog-body h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-top:1.4em}
+.blog-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.blog-body img{border-radius:12px;margin:1.2em 0}
+.blog-body ol{padding-left:1.3em;margin-bottom:1.2em;color:var(--ink2)}
+.blog-body blockquote{border-left:4px solid var(--lime);padding:.2em 0 .2em 1em;margin:1.2em 0;color:var(--ink2)}
+.blog-body pre{background:var(--ink);color:#f4f4f0;padding:1em 1.2em;border-radius:12px;overflow-x:auto;margin:1.2em 0;font:500 .9rem/1.55 var(--mono)}
+.blog-body code{font-family:var(--mono);font-size:.92em}
+.blog-body :not(pre)>code{background:var(--bone-soft);padding:.1em .35em;border-radius:6px}
+.blog-body table{border-collapse:collapse;width:100%;margin:1.2em 0}
+.blog-body th,.blog-body td{border:1px solid var(--line);padding:.5em .7em;text-align:left}
+.blog-more{margin-top:3em;padding-top:1.6em;border-top:1px solid var(--line)}
+.blog-more h2{font-size:1.4rem}
+.blog-more a:hover{color:var(--blue)}

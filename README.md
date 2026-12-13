@@ -1,37 +1,51 @@
 # Portfolio site
 
-Static site. No build step, no dependencies, no package manager. Every file is served exactly as written.
+arjcodes.com: the hand-built portfolio pages, a blog, and a Filament admin dashboard with visitor numbers.
+Laravel 13 and Filament 5, the same setup as painlessprogramming.com and mathuser.com.
 
-## Deploy
+The static version of the site is kept in the `static-site` branch.
 
-Live at https://arjcodes.com on Hostinger (Premium plan). Upload every file in this folder, including `.htaccess`, into `domains/arjcodes.com/public_html`. The canonical link, sitemap and robots.txt already point at arjcodes.com.
+## How it is put together
 
-## Files
-
-| File | Purpose |
+| Where | What |
 |---|---|
-| `index.html` | Homepage: hero, data theatre, selected work, services, contact |
-| `work.html` | Full work index with category filters |
-| `case-painless-programming.html` | Flagship case study, AI citation data |
-| `case-kitchen-artisan.html` | Client SEO case study, three month growth |
-| `case-woodmark-kitchen.html` | Long term client case study, page one rankings |
-| `case-locovise.html` | Product case study, routing algorithm |
-| `case-learning-platforms.html` | The Learning Club and Sir Sarim's Math Room, websites and LMS |
-| `about.html` | Background and how you work |
-| `contact.html` | Contact routes and project brief prompts |
-| `404.html` | Not found page |
-| `assets/site.css` | All styling |
-| `assets/site.js` | All behaviour and analytics events |
-| `assets/consent.js` | Cookie banner and consent defaults for Google Analytics |
-| `assets/shots/` | Screenshots of the live projects |
-| `privacy.html`, `terms.html` | Legal pages. Update `privacy.html` if the tracking changes |
-| `sitemap.xml`, `robots.txt` | Search engine basics |
+| `resources/site/*.html` | The portfolio pages, exactly as designed. Edit them as plain HTML. Each is served at its old address (`/work.html` and so on); `/` is `index.html`. |
+| `public/assets/` | CSS, JavaScript, screenshots and the share image |
+| `public/js/track.js` | Anonymous, cookie-free visit counting, shown in the admin under Visitors |
+| `app/Support/SitePages.php` | Serves the pages, adds the tracker and, once a post is live, a Blog link in the menu |
+| `resources/views/blog/` | Blog list (`/blog`) and post pages (`/blog/your-post`) |
+| `app/Filament/` | The admin: dashboard, blog posts, visitors, users, login with username or email, profile |
+| `/sitemap.xml` | Built on request: every page plus live posts |
+
+Admin: https://arjcodes.com/admin. Log in with the username or email. "Forgot password" on the login page emails a reset link.
+
+## Deploy (Hostinger)
+
+The repository is deployed with Hostinger's Git deploy into `domains/arjcodes.com/public_html/app`, which runs `composer install`.
+The `.htaccess` in `public_html` sends every request to `app/public/`. There is no `.env` on the server: the built-in defaults
+(`config/*.php`) are the production settings.
+
+- Database: SQLite in `database/database.sqlite` (not in Git).
+- App key: made by the server on first run in `storage/app/private/.app-key` (not in Git).
+- New migrations and the admin account are set up by the first page request after a deploy (`App\Support\Installer`), because there is no SSH.
+- Mail (password reset) goes through PHP `mail()` from arj@arjcodes.com, so no mailbox password is stored anywhere.
+- Uploaded images go to `public/uploads/` (not in Git).
+- The visitor-country file (DB-IP Lite) downloads itself once a month.
+
+## Local development
+
+```
+composer install
+cp .env.example .env
+php artisan serve
+php artisan test
+```
 
 ## Screenshot slots to fill
 
 Three case study pages have dashed placeholder boxes waiting for real dashboard screenshots. These are the highest trust assets on the site, so fill them before sharing the link widely.
 
-Save the images into `assets/` with these names, then replace the placeholder `<div class="evidence-slot">...</div>` with an `<img>` tag:
+Save the images into `public/assets/` with these names, then replace the placeholder `<div class="evidence-slot">...</div>` with an `<img>` tag:
 
 ```html
 <img src="assets/evidence-ai-citations.png" alt="Bing Webmaster Tools AI citation report showing daily citations for painlessprogramming.com">
@@ -39,12 +53,12 @@ Save the images into `assets/` with these names, then replace the placeholder `<
 
 | Screenshot | File | Page | Status |
 |---|---|---|---|
-| Bing AI citation chart | `assets/evidence-ai-citations.png` | Painless Programming | Still needed |
-| Site Explorer indexed URLs | `assets/evidence-site-explorer.png` | Painless Programming | Placed |
-| Kitchen Artisan performance | `assets/evidence-kitchen-artisan.png` | Kitchen Artisan | Placed |
-| Kitchen Artisan top queries | `assets/evidence-kitchen-artisan-queries.png` | Kitchen Artisan | Placed |
-| WoodMark performance | `assets/evidence-woodmark-performance.png` | WoodMark Kitchen | Placed |
-| WoodMark top queries | `assets/evidence-woodmark-queries.png` | WoodMark Kitchen | Placed |
+| Bing AI citation chart | `public/assets/evidence-ai-citations.png` | Painless Programming | Still needed |
+| Site Explorer indexed URLs | `public/assets/evidence-site-explorer.png` | Painless Programming | Placed |
+| Kitchen Artisan performance | `public/assets/evidence-kitchen-artisan.png` | Kitchen Artisan | Placed |
+| Kitchen Artisan top queries | `public/assets/evidence-kitchen-artisan-queries.png` | Kitchen Artisan | Placed |
+| WoodMark performance | `public/assets/evidence-woodmark-performance.png` | WoodMark Kitchen | Placed |
+| WoodMark top queries | `public/assets/evidence-woodmark-queries.png` | WoodMark Kitchen | Placed |
 
 Account avatars have been masked out of the placed screenshots. Do the same for any you add.
 
