@@ -363,3 +363,7 @@ a.panel:hover .panel-arrow{transform:rotate(-45deg) scale(1.1);background:var(--
 /* the cookie question gets the bottom of the screen until it is answered */
 body:has(.consent) .wa-float{display:none}
 @media print{.wa-float{display:none}}
+
+.meta a,.live-list a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.meta a:hover{color:var(--blue)}
+.live-list a:hover{color:var(--ink)}
