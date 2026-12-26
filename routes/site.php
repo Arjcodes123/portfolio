@@ -3,6 +3,7 @@
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SlipwindController;
+use App\Http\Controllers\SlipwindRoomController;
 use App\Http\Middleware\StartSessionIfPresent;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Support\Facades\Route;
@@ -27,3 +28,14 @@ Route::get('slipwind/unlock', [SlipwindController::class, 'form']);
 Route::post('slipwind/unlock', [SlipwindController::class, 'store'])->middleware('throttle:5,60');
 Route::get('slipwind/order/{token}', [SlipwindController::class, 'order'])->where('token', '[A-Za-z0-9]{40}');
 Route::get('slipwind/status/{token}', [SlipwindController::class, 'status'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:60,1');
+
+// Slipwind with friends: the players' games are introduced here, then connect to each other directly. The last part of each
+// throttle gives these calls a counter of their own. The limits are roomy because a household, or a whole mobile
+// network, can share one address.
+Route::prefix('slipwind/room')->where(['code' => '[A-Z]{5}'])->group(function () {
+    Route::post('/', [SlipwindRoomController::class, 'create'])->middleware('throttle:12,10,slipwind-create');
+    Route::post('{code}/join', [SlipwindRoomController::class, 'join'])->middleware('throttle:30,1,slipwind-join');
+    Route::post('{code}/host', [SlipwindRoomController::class, 'host'])->middleware('throttle:240,1,slipwind-poll');
+    Route::post('{code}/answer', [SlipwindRoomController::class, 'answer'])->middleware('throttle:240,1,slipwind-poll');
+    Route::post('{code}/close', [SlipwindRoomController::class, 'close'])->middleware('throttle:30,1,slipwind-close');
+});
