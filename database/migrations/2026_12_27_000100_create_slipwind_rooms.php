@@ -19,7 +19,7 @@ return new class extends Migration
         });
 
         // One friend asking to be let in: the connection offer, then the host's answer. Both hold network addresses,
-        // so they go as soon as they have been used and with the room at the latest.
+        // so the offer goes once it is answered, and the rest within minutes or with the room.
         Schema::create('slipwind_room_joins', function (Blueprint $t) {
             $t->id();
             $t->foreignId('slipwind_room_id')->constrained()->cascadeOnDelete();
