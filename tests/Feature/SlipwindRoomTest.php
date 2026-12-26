@@ -97,6 +97,17 @@ class SlipwindRoomTest extends TestCase
         $this->assertSame(0, SlipwindRoomJoin::count());
     }
 
+    public function test_connection_details_are_not_kept(): void
+    {
+        [$code, $key] = $this->room();
+        $this->postJson("/slipwind/room/$code/join", ['offer' => self::OFFER])->assertOk();
+        $this->host($code, $key, ['answers' => [['id' => SlipwindRoomJoin::sole()->id, 'answer' => self::ANSWER]]])->assertOk();
+        $this->assertSame(1, SlipwindRoomJoin::count());
+        $this->travel(6)->minutes();
+        $this->host($code, $key, ['state' => 'racing', 'places' => 0])->assertOk();
+        $this->assertSame([1, 0], [SlipwindRoom::count(), SlipwindRoomJoin::count()]);
+    }
+
     public function test_rooms_run_out(): void
     {
         [$code, $key] = $this->room();

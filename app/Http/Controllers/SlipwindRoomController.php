@@ -27,6 +27,8 @@ class SlipwindRoomController extends Controller
     /** A friend whose game has stopped asking for this long is no longer waiting. */
     private const WAITING_SECONDS = 25;
 
+    private const KEEP_MINUTES = 5;
+
     /** An offer or answer: printable text only, a few kilobytes. */
     private const TEXT = ['required', 'string', 'min:20', 'max:12000', 'regex:/\A[\x20-\x7e]+\z/'];
 
@@ -75,6 +77,9 @@ class SlipwindRoomController extends Controller
             $room->joins()->whereKey($a['id'])->whereNull('answer')->update(['answer' => $a['answer'], 'offer' => null]);
         }
         $room->update(['state' => $data['state'], 'places' => $data['places'], 'seen_at' => now()]);
+
+        // Used or given up: the network addresses in it are not kept.
+        $room->joins()->where('seen_at', '<=', now()->subMinutes(self::KEEP_MINUTES))->delete();
 
         $waiting = $data['state'] !== 'open' ? collect() : $room->joins()->whereNotNull('offer')
             ->where('seen_at', '>', now()->subSeconds(self::WAITING_SECONDS))
