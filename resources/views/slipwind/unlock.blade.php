@@ -1,0 +1,33 @@
+@extends('slipwind.layout')
+@section('title', 'Unlock the full game')
+@section('body')
+  <h1 class="display h-md">Unlock the full game</h1>
+  <p class="lede">{{ \App\Support\SlipwindShop::PRICE }}, paid once. Every circuit, road and bike. No adverts.</p>
+
+  @if ($pay === '')
+    <div class="box">Payments are not open yet. Please check back soon.</div>
+  @else
+    <div class="box">
+      <strong>1. Send {{ \App\Support\SlipwindShop::PRICE }} to this account</strong>
+      <p class="details">{{ $pay }}</p>
+    </div>
+    <form class="box" method="post" action="/slipwind/unlock" enctype="multipart/form-data">
+      <strong>2. Send the screenshot here</strong>
+      @foreach ($errors_ as $e)<p class="errors">{{ $e }}</p>@endforeach
+      <label for="email">Your email</label>
+      <input id="email" type="email" name="email" value="{{ $email }}" required maxlength="190" autocomplete="email">
+      <label for="shot">Screenshot of the payment</label>
+      <input id="shot" type="file" name="screenshot" accept="image/jpeg,image/png,image/webp" required>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <p>I check each payment by hand. Once it is approved, the game unlocks and you get an email.</p>
+  @endif
+  <script>
+    /* Already sent one from this browser? Offer the way back to it. */
+    try {
+      var t = localStorage.getItem('slipwind_order');
+      if (t && /^[A-Za-z0-9]{40}$/.test(t)) document.currentScript.insertAdjacentHTML('beforebegin', '<p><a href="/slipwind/order/' + t + '">See your earlier payment</a></p>');
+    } catch (e) {}
+  </script>
+@endsection
