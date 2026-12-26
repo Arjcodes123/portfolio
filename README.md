@@ -15,6 +15,7 @@ The static version of the site is kept in the `static-site` branch.
 | `app/Support/SitePages.php` | Serves the pages, adds the tracker and, once a post is live, a Blog link in the menu |
 | `resources/views/blog/` | Blog list (`/blog`) and post pages (`/blog/your-post`) |
 | `app/Filament/` | The admin: dashboard, blog posts, visitors, users, login with username or email, profile |
+| `SlipwindRoomController` | Introduces Slipwind players to each other by a five-letter room code (`/slipwind/room...`). Holds connection offers only until they are answered; the race itself never passes through the site. Rooms go after 30 quiet minutes or 4 hours. |
 | `/sitemap.xml` | Built on request: every page plus live posts |
 
 Admin: https://arjcodes.com/admin. Log in with the username or email. "Forgot password" on the login page emails a reset link.
