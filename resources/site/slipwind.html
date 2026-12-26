@@ -48,7 +48,7 @@
     </p>
     <p class="rise" data-open style="margin-top:26px">
       <a class="btn" href="/play/slipwind/index.html">Play free</a>
-      <a class="btn btn-quiet" href="#unlock">Full game, Rs 200</a>
+      <a class="btn btn-quiet" href="/slipwind/unlock">Full game, Rs 200</a>
     </p>
     <p class="rise" data-open style="margin-top:16px;color:var(--ink2)">
       Best on a computer with a keyboard. The first load is large, so give it up to half a minute.
@@ -60,43 +60,14 @@
   <section class="band-tight shell" id="unlock">
     <div class="section-head">
       <span class="tag mask"><span>Full game</span></span>
-      <h2 class="display h-md rise">Pay once. Keep your progress.</h2>
+      <h2 class="display h-md rise">Free to play, with one in-app purchase.</h2>
     </div>
     <p class="lede rise">
       Free: the Backroads circuit, its training grounds and quick races on its roads.
-      Rs 200 unlocks every other circuit, road and bike.
+      Rs 200, paid once, unlocks every other circuit, road and bike. You can buy it from inside the game.
     </p>
-
-    <div class="craft" style="margin-top:36px">
-      <div class="craft-cell rise">
-        <span class="tag">One</span>
-        <h3>Send Rs 200</h3>
-        <p id="pay-details" style="white-space:pre-line">Payments are not open yet. Please check back soon.</p>
-      </div>
-      <div class="craft-cell rise" data-delay="90">
-        <span class="tag">Two</span>
-        <h3>Email the receipt</h3>
-        <p>Send a screenshot of the transfer to <a href="mailto:arj@arjcodes.com?subject=Slipwind%20unlock">arj@arjcodes.com</a>.</p>
-      </div>
-      <div class="craft-cell rise" data-delay="180">
-        <span class="tag">Three</span>
-        <h3>Paste your code</h3>
-        <p>I check the payment by hand and reply with a code. Paste it on the unlock screen in the game.</p>
-      </div>
-    </div>
-    <p class="rise" style="margin-top:24px;color:var(--ink2)">
-      The code is stored in your browser, so keep the email in case you clear your data or change computers.
-      If your code does not work, write to me and I will sort it out.
-    </p>
+    <p class="rise" style="margin-top:26px"><a class="btn" href="/slipwind/unlock">Unlock the full game</a></p>
   </section>
-
-  <script>
-    /* Payment details live in a file kept only on the server, not in the code. */
-    fetch("/play/slipwind-pay.txt", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.text() : ""; })
-      .then(function (t) { if (t.trim()) document.getElementById("pay-details").textContent = t.trim(); })
-      .catch(function () {});
-  </script>
 
 </main>
 

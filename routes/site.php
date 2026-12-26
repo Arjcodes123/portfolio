@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\SlipwindController;
 use App\Http\Middleware\StartSessionIfPresent;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Support\Facades\Route;
@@ -20,3 +21,9 @@ Route::get('sitemap.xml', [SiteController::class, 'sitemap']);
 // one, which only a logged-in admin does: the owner's own visits are left out and visitors never get a cookie.
 Route::post('a/e', [AnalyticsController::class, 'store'])
     ->middleware([EncryptCookies::class, StartSessionIfPresent::class, 'throttle:120,1']);
+
+// Selling the Slipwind full game. No sessions, so no CSRF token: an order does nothing until the admin approves it.
+Route::get('slipwind/unlock', [SlipwindController::class, 'form']);
+Route::post('slipwind/unlock', [SlipwindController::class, 'store'])->middleware('throttle:5,60');
+Route::get('slipwind/order/{token}', [SlipwindController::class, 'order'])->where('token', '[A-Za-z0-9]{40}');
+Route::get('slipwind/status/{token}', [SlipwindController::class, 'status'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:60,1');
