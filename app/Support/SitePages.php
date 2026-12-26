@@ -16,7 +16,7 @@ class SitePages
     /** Page name => last change, for the sitemap. Order is the sitemap order. */
     public const PAGES = [
         'index', 'work', 'case-learning-platforms', 'case-painless-programming', 'case-locovise',
-        'case-kitchen-artisan', 'case-woodmark-kitchen', 'about', 'contact', 'privacy', 'terms',
+        'case-kitchen-artisan', 'case-woodmark-kitchen', 'about', 'contact', 'slipwind', 'privacy', 'terms',
     ];
 
     private static ?bool $hasBlog = null;
