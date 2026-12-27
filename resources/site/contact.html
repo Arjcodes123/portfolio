@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <meta property="og:image" content="https://arjcodes.com/assets/share.png">
 </head>
 <body>
@@ -82,6 +82,30 @@
         </a>
       </div>
     </div>
+  </section>
+
+  <section class="band-tight shell" id="enquiry">
+    <div class="section-head">
+      <span class="tag mask"><span>Or leave a note here</span></span>
+      <h2 class="display h-md rise">Send an enquiry.</h2>
+    </div>
+    <form class="form rise" method="post" action="/lead">
+          <input type="hidden" name="kind" value="enquiry"><input type="hidden" name="page" value="/contact.html">
+          <input type="hidden" name="source"><input type="hidden" name="medium"><input type="hidden" name="campaign">
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label>Your name <input type="text" name="name" maxlength="120" autocomplete="name"></label>
+      <div class="form-row">
+        <label>Email <input type="email" name="email" maxlength="190" autocomplete="email"></label>
+        <label>Or phone / WhatsApp <input type="tel" name="phone" maxlength="40" autocomplete="tel"></label>
+      </div>
+      <label>What do you need?
+        <select name="service"><option value="website">A new website</option><option value="seo">SEO</option><option value="fix">Fixing or improving a site</option><option value="other">Something else</option></select>
+      </label>
+      <label>About the project <textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+      <label class="check"><input type="checkbox" name="consent" value="1"> You may also email me news now and then (optional).</label>
+      <button class="btn" type="submit" data-track="Enquiry form sent">Send enquiry</button>
+      <p class="form-note">I use this to reply to you. <a href="/privacy.html">Privacy</a></p>
+    </form>
   </section>
 
   <section class="band-tight shell">

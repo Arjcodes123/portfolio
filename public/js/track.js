@@ -6,10 +6,30 @@
  *   cta_click   a contact link (WhatsApp, email, phone, LinkedIn), a main button, or anything with data-track="name"
  */
 (function () {
+    // Where this visit came from: a campaign tag on the link, else the other site. Kept for this tab only, so that
+    // a form sent later in the visit can say it too.
+    var from = {};
+    try {
+        var q = new URLSearchParams(location.search);
+        var ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+        if (ref === location.hostname.replace(/^www\./, '')) ref = '';
+        from = JSON.parse(sessionStorage.getItem('arj_from') || 'null');
+        if (!from || q.get('utm_source')) {
+            from = { source: q.get('utm_source') || ref, medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '' };
+            sessionStorage.setItem('arj_from', JSON.stringify(from));
+        }
+    } catch (e) { from = from || {}; }
+    ['source', 'medium', 'campaign'].forEach(function (k) {
+        document.querySelectorAll('input[type=hidden][name=' + k + ']').forEach(function (el) { el.value = from[k] || ''; });
+    });
+
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
 
     function send(name, detail) {
         var body = JSON.stringify({
+            source: from.source || null,
+            medium: from.medium || null,
+            campaign: from.campaign || null,
             name: name,
             path: location.pathname,
             detail: detail || null,
@@ -33,6 +53,9 @@
         });
     }
     whenShown(function () { send('page_view'); });
+
+    // For the game: which roads are raced and whether the buy button is used.
+    window.arjGame = function (detail) { send('game', detail); };
 
     function label(el) {
         var href = el.getAttribute('href') || '';

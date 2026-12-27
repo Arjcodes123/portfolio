@@ -2,7 +2,9 @@
 
 namespace App\Filament\Widgets;
 
+use App\Models\Lead;
 use App\Models\Post;
+use App\Models\SlipwindOrder;
 use App\Support\AnalyticsReport;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -21,6 +23,13 @@ class SiteOverview extends StatsOverviewWidget
         $stats = [];
 
         if (auth()->user()?->isAdmin() === true) {
+            $stats[] = Stat::make('New leads', number_format(Lead::query()->where('status', 'new')->where('kind', '!=', 'updates')->count()))
+                ->description(number_format(Lead::query()->where('created_at', '>=', now()->subDays(30))->count()).' in the last 30 days')
+                ->url('/admin/leads');
+            $stats[] = Stat::make('Payments to check', number_format(SlipwindOrder::query()->where('status', 'waiting')->count()))
+                ->description(number_format(SlipwindOrder::query()->where('status', 'approved')->count()).' approved so far')
+                ->url('/admin/slipwind-orders');
+
             $today = AnalyticsReport::lastDays(1)->totals();
             $week = AnalyticsReport::lastDays(7)->totals();
             $month = AnalyticsReport::lastDays(30)->totals();
