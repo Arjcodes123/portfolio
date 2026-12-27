@@ -24,9 +24,9 @@ class SlipwindOrderResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBanknotes;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Site';
+    protected static string|UnitEnum|null $navigationGroup = 'Sales';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $navigationLabel = 'Slipwind payments';
 

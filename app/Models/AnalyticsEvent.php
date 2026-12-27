@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  * One anonymous visitor action: a page view or a click on a contact link or important button.
  * No cookies and no IP are stored; `visitor` is a hash that changes every day.
  */
-#[Fillable(['occurred_at', 'name', 'path', 'product', 'placement', 'detail', 'referrer_host', 'device', 'visitor', 'country', 'returning_id', 'suspect', 'suspect_reason'])]
+#[Fillable(['occurred_at', 'name', 'path', 'product', 'placement', 'detail', 'referrer_host', 'device', 'visitor', 'country', 'returning_id', 'suspect', 'suspect_reason', 'source', 'medium', 'campaign'])]
 #[WithoutTimestamps]
 #[UseFactory(AnalyticsEventFactory::class)]
 class AnalyticsEvent extends Model
@@ -21,7 +21,7 @@ class AnalyticsEvent extends Model
     /** @use HasFactory<AnalyticsEventFactory> */
     use HasFactory;
 
-    public const NAMES = ['page_view', 'cta_click'];
+    public const NAMES = ['page_view', 'cta_click', 'game'];
 
     /**
      * @return array<string, string>

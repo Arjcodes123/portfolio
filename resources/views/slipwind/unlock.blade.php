@@ -31,3 +31,8 @@
     } catch (e) {}
   </script>
 @endsection
+
+{{-- Counted like the public pages. The order page is left out: its address is the buyer's private key. --}}
+@section('scripts')
+<script src="/js/track.js?v=2" defer></script>
+@endsection

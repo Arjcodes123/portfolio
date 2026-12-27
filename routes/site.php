@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\LeadController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SlipwindController;
 use App\Http\Controllers\SlipwindRoomController;
@@ -22,6 +23,10 @@ Route::get('sitemap.xml', [SiteController::class, 'sitemap']);
 // one, which only a logged-in admin does: the owner's own visits are left out and visitors never get a cookie.
 Route::post('a/e', [AnalyticsController::class, 'store'])
     ->middleware([EncryptCookies::class, StartSessionIfPresent::class, 'throttle:120,1']);
+
+// The forms on the public pages: enquiries, game news and problem reports.
+Route::post('lead', [LeadController::class, 'store'])->middleware('throttle:6,10,lead');
+Route::get('thanks', [LeadController::class, 'thanks']);
 
 // Selling the Slipwind full game. No sessions, so no CSRF token: an order does nothing until the admin approves it.
 Route::get('slipwind/unlock', [SlipwindController::class, 'form']);

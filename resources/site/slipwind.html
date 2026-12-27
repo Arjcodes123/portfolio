@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <meta property="og:image" content="https://arjcodes.com/assets/share.png">
 </head>
 <body>
@@ -67,6 +67,32 @@
       Rs 200, paid once, unlocks every other circuit, road and bike. You can buy it from inside the game.
     </p>
     <p class="rise" style="margin-top:26px"><a class="btn" href="/slipwind/unlock">Unlock the full game</a></p>
+  </section>
+
+  <section class="band-tight shell" id="news">
+    <div class="section-head">
+      <span class="tag mask"><span>New roads</span></span>
+      <h2 class="display h-md rise">Hear when the game gets more.</h2>
+    </div>
+    <form class="form rise" method="post" action="/lead">
+          <input type="hidden" name="kind" value="updates"><input type="hidden" name="page" value="/slipwind.html">
+          <input type="hidden" name="source"><input type="hidden" name="medium"><input type="hidden" name="campaign">
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label>Email <input type="email" name="email" maxlength="190" autocomplete="email" required></label>
+      <label class="check"><input type="checkbox" name="consent" value="1" required> Email me about new things in Slipwind. I can ask to stop at any time.</label>
+      <button class="btn" type="submit" data-track="Game news sign-up">Keep me posted</button>
+    </form>
+    <details class="rise" style="margin-top:34px">
+      <summary>Something broken, or an idea?</summary>
+      <form class="form" method="post" action="/lead">
+          <input type="hidden" name="kind" value="feedback"><input type="hidden" name="page" value="/slipwind.html">
+          <input type="hidden" name="source"><input type="hidden" name="medium"><input type="hidden" name="campaign">
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label>What happened, or what would you like? <textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+        <label>Email, if you want a reply <input type="email" name="email" maxlength="190" autocomplete="email"></label>
+        <button class="btn" type="submit" data-track="Game feedback sent">Send</button>
+      </form>
+    </details>
   </section>
 
 </main>

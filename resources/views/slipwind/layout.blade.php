@@ -24,5 +24,6 @@
   @yield('body')
   <p style="margin-top:36px"><a href="/slipwind.html">About Slipwind</a> &nbsp; <a href="/play/slipwind/index.html">Back to the game</a> &nbsp; <a href="/privacy.html">Privacy</a></p>
 </main>
+@yield('scripts')
 </body>
 </html>

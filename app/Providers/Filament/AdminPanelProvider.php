@@ -40,6 +40,7 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::hex('#2D4BFF'),
             ])
             ->navigationGroups([
+                NavigationGroup::make('Sales'),
                 NavigationGroup::make('Content'),
                 NavigationGroup::make('Site'),
             ])

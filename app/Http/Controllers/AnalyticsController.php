@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AnalyticsEvent;
 use App\Support\GeoCountry;
+use App\Support\Visitor;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
@@ -31,6 +32,9 @@ class AnalyticsController extends Controller
             'detail' => ['nullable', 'string', 'max:80'],
             'ref' => ['nullable', 'string', 'max:500'],
             'wd' => ['nullable', 'boolean'],
+            'source' => ['nullable', 'string', 'max:200'],
+            'medium' => ['nullable', 'string', 'max:200'],
+            'campaign' => ['nullable', 'string', 'max:200'],
         ]);
 
         if ($input->fails()) {
@@ -60,7 +64,10 @@ class AnalyticsController extends Controller
             'path' => Str::limit($path, 190, ''),
             'detail' => $data['detail'] ?? null,
             'referrer_host' => $this->referrerHost($data['ref'] ?? null, $request->getHost()),
-            'device' => $this->device($agent),
+            'device' => Visitor::device($agent),
+            'source' => Visitor::tag($data['source'] ?? null),
+            'medium' => Visitor::tag($data['medium'] ?? null),
+            'campaign' => Visitor::tag($data['campaign'] ?? null),
             'visitor' => $visitor,
             // Only the country is kept, never the address. The second code stays the same for 30 days, to tell returning visitors from new ones.
             'country' => GeoCountry::lookup($ip),
@@ -88,14 +95,5 @@ class AnalyticsController extends Controller
         $host = is_string($host) ? Str::of($host)->lower()->replaceStart('www.', '')->toString() : null;
 
         return $host === null || $host === '' || $host === Str::of($ownHost)->lower()->replaceStart('www.', '')->toString() ? null : $host;
-    }
-
-    private function device(string $agent): string
-    {
-        return match (true) {
-            (bool) preg_match('/ipad|tablet/i', $agent) => 'tablet',
-            (bool) preg_match('/mobi|android|iphone/i', $agent) => 'mobile',
-            default => 'desktop',
-        };
     }
 }

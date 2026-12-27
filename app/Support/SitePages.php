@@ -50,7 +50,7 @@ class SitePages
             ) ?? $html;
         }
 
-        return str_replace('</body>', '<script src="/js/track.js?v=1" defer></script>'."\n</body>", $html);
+        return str_replace('</body>', '<script src="/js/track.js?v=2" defer></script>'."\n</body>", $html);
     }
 
     public static function hasBlog(): bool
