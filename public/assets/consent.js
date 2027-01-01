@@ -48,7 +48,7 @@ function gtag(){dataLayer.push(arguments);}
     box.innerHTML =
       '<p><strong>Can I count your visit with cookies?</strong> ' +
       'I use Google Analytics to see which pages get read. If you decline, no analytics cookies are set ' +
-      'and Google only receives basic cookieless signals. <a href="/privacy.html">Privacy policy</a></p>' +
+      'and Google only receives basic cookieless signals. <a href="/privacy">Privacy policy</a></p>' +
       '<div class="consent-btns"><button type="button" data-choice="no">Decline</button>' +
       '<button type="button" data-choice="yes">Accept cookies</button></div>';
     box.addEventListener("click", function (e) {

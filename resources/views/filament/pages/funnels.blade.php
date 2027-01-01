@@ -53,7 +53,7 @@
             @endforelse
             </tbody>
         </table>
-        <p class="fn-note" style="margin-top:.8rem">To see where a shared link brings people from, add a tag to it, for example https://arjcodes.com/slipwind.html?utm_source=whatsapp&amp;utm_campaign=launch</p>
+        <p class="fn-note" style="margin-top:.8rem">To see where a shared link brings people from, add a tag to it, for example https://arjcodes.com/slipwind?utm_source=whatsapp&amp;utm_campaign=launch</p>
     </x-filament::section>
 
     <x-filament::section heading="What happens in the game">

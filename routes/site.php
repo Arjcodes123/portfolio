@@ -7,6 +7,7 @@ use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SlipwindController;
 use App\Http\Controllers\SlipwindRoomController;
 use App\Http\Middleware\StartSessionIfPresent;
+use App\Support\SitePages;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Support\Facades\Route;
 
@@ -15,7 +16,8 @@ use Illuminate\Support\Facades\Route;
  * from Laravel (the page can be cached by the CDN, and the tracker stays cookie-free).
  */
 Route::get('/', [SiteController::class, 'home']);
-Route::get('{name}.html', [SiteController::class, 'page'])->where('name', '[a-z0-9-]+');
+Route::get('{name}.html', [SiteController::class, 'old'])->where('name', '[a-z0-9-]+');
+Route::get('{name}', [SiteController::class, 'page'])->whereIn('name', array_diff(SitePages::PAGES, ['index']));
 Route::get('blog', [SiteController::class, 'blog']);
 Route::get('blog/{slug}', [SiteController::class, 'post'])->where('slug', '[a-z0-9-]+');
 Route::get('sitemap.xml', [SiteController::class, 'sitemap']);
@@ -36,7 +38,6 @@ Route::get('slipwind/order/{token}', [SlipwindController::class, 'order'])->wher
 Route::get('slipwind/status/{token}', [SlipwindController::class, 'status'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:60,1');
 
 // The other games are sold the same way. A buyer's progress is kept here too, so it follows them to another device.
-Route::redirect('games', '/games.html', 301);
 Route::get('games/order/{token}', [SlipwindController::class, 'order'])->where('token', '[A-Za-z0-9]{40}');
 Route::prefix('games/{game}')->where(['game' => '[a-z0-9-]+', 'token' => '[A-Za-z0-9]{40}'])->group(function () {
     Route::get('unlock', [SlipwindController::class, 'form']);

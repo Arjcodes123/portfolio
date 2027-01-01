@@ -27,7 +27,7 @@ class AnalyticsTest extends TestCase
 
         $event = AnalyticsEvent::query()->sole();
         $this->assertSame('page_view', $event->name);
-        $this->assertSame('/work.html', $event->path);
+        $this->assertSame('/work', $event->path);
         $this->assertSame('google.com', $event->referrer_host);
         $this->assertSame('mobile', $event->device);
         $this->assertSame(16, strlen($event->visitor));

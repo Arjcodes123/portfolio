@@ -22,7 +22,7 @@
 <body>
 <main class="shell pay">
   @yield('body')
-  <p style="margin-top:36px"><a href="{{ $game['page'] }}">About {{ $game['name'] }}</a> &nbsp; <a href="{{ $game['play'] }}">Back to the game</a> &nbsp; <a href="/privacy.html">Privacy</a></p>
+  <p style="margin-top:36px"><a href="{{ $game['page'] }}">About {{ $game['name'] }}</a> &nbsp; <a href="{{ $game['play'] }}">Back to the game</a> &nbsp; <a href="/privacy">Privacy</a></p>
 </main>
 @yield('scripts')
 </body>

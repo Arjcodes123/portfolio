@@ -15,7 +15,7 @@ use Illuminate\Support\Collection;
  */
 class FunnelReport
 {
-    private const WORK_PAGES = ['/work.html', '/about.html', '/case-%', '/blog%'];
+    private const WORK_PAGES = ['/work', '/about', '/case-%', '/blog%'];
 
     private const CONTACT_CLICKS = ['WhatsApp', 'Email', 'Phone', 'LinkedIn', 'Enquiry form sent'];
 
@@ -54,7 +54,7 @@ class FunnelReport
                     $q->orWhere('path', 'like', $path);
                 }
             }))],
-            ['step' => 'Opened the contact page', 'count' => $this->people($this->events('page_view')->where('path', '/contact.html'))],
+            ['step' => 'Opened the contact page', 'count' => $this->people($this->events('page_view')->where('path', '/contact'))],
             ['step' => 'Clicked a contact link or sent the form', 'count' => $this->people($this->events('cta_click')->whereIn('detail', self::CONTACT_CLICKS))],
             ['step' => 'Became a lead (forms and ones you add)', 'count' => $this->enquiries()->count()],
             ['step' => 'Got a proposal', 'count' => $this->enquiries()->whereIn('status', ['proposal', 'won'])->count()],
@@ -68,7 +68,7 @@ class FunnelReport
         $orders = SlipwindOrder::query()->where('game', 'slipwind')->where('created_at', '>=', $this->from);
 
         return [
-            ['step' => 'Saw the game page', 'count' => $this->people($this->events('page_view')->where('path', '/slipwind.html'))],
+            ['step' => 'Saw the game page', 'count' => $this->people($this->events('page_view')->where('path', '/slipwind'))],
             ['step' => 'Opened the game', 'count' => $this->people($this->events('page_view')->where('path', 'like', '/play/slipwind%'))],
             ['step' => 'Started a race', 'count' => $this->people($this->events('game')->where('detail', 'like', 'race:%'))],
             ['step' => 'Opened the pay page', 'count' => $this->people($this->events('page_view')->where('path', '/slipwind/unlock'))],
