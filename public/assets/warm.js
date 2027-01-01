@@ -8,7 +8,11 @@ addEventListener("load", function () {
       var base = new URL(a.getAttribute("href"), location.href), all = location.pathname !== "/games";
       (t.match(/<link rel="preload" href="[^"]+" as="fetch"/g) || []).forEach(function (l) {
         var u = l.split('"')[3];
-        if (all || u.indexOf("/play/engine/") === 0) fetch(new URL(u, base), { priority: "low" }).catch(function () {});
+        if (all || u.indexOf("/play/engine/") === 0) {
+          var k = document.createElement("link");      // a prefetch goes on after Play is pressed
+          k.rel = "prefetch"; k.as = "fetch"; k.crossOrigin = "anonymous"; k.href = new URL(u, base).href;
+          document.head.appendChild(k);
+        }
       });
     }).catch(function () {});
   }, 1500);
