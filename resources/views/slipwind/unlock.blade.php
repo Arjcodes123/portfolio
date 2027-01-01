@@ -18,12 +18,18 @@
       <input id="email" type="email" name="email" value="{{ $email }}" required maxlength="190" autocomplete="email">
       <label for="shot">Screenshot of the payment</label>
       <input id="shot" type="file" name="screenshot" accept="image/jpeg,image/png,image/webp" required>
+      <input type="hidden" name="player" id="player">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Send</button>
     </form>
-    <p>I check each payment by hand. Once it is approved, the game unlocks and you get an email.</p>
+    <p>I check each payment by hand. Once it is approved, you get an email with a link that opens the full game. Use an address you can open.</p>
   @endif
   <script>
+    /* Signed in to the game? Then the purchase goes to that player. */
+    try {
+      var who = JSON.parse(localStorage.getItem('arj_player') || 'null'), mail = document.getElementById('email');
+      if (who && mail) { document.getElementById('player').value = who.key; if (!mail.value) mail.value = who.email; }
+    } catch (e) {}
     /* Already sent one from this browser? Offer the way back to it. */
     try {
       var t = localStorage.getItem(@json($game['slug'].'_order'));

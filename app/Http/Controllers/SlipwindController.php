@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Player;
 use App\Models\SlipwindOrder;
 use App\Support\Games;
 use App\Support\SlipwindShop;
@@ -45,7 +46,7 @@ class SlipwindController extends Controller
         $file->move(SlipwindShop::folder('shots'), $name);
 
         $order = SlipwindOrder::create(['game' => $game, 'token' => $token, 'email' => strtolower((string) $request->input('email')),
-            'screenshot' => $name, 'screenshot_hash' => $hash]);
+            'screenshot' => $name, 'screenshot_hash' => $hash, 'player_id' => Player::byKey($request->input('player'))?->getKey()]);
         SlipwindShop::received($order);
 
         return redirect(SlipwindShop::link($order), 303);

@@ -4,6 +4,7 @@ use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\SlipwindController;
 use App\Http\Controllers\SlipwindRoomController;
 use App\Http\Middleware\StartSessionIfPresent;
@@ -44,6 +45,16 @@ Route::prefix('games/{game}')->where(['game' => '[a-z0-9-]+', 'token' => '[A-Za-
     Route::post('unlock', [SlipwindController::class, 'store'])->middleware('throttle:5,60');
     Route::get('offer', [GameController::class, 'offer'])->middleware('throttle:60,1,game-offer');
     Route::post('save/{token}', [GameController::class, 'save'])->middleware('throttle:60,1,game-save');
+});
+
+// Players of any game sign in with a code sent by email, and their career is kept here.
+Route::prefix('player')->group(function () {
+    Route::post('code', [PlayerController::class, 'code'])->middleware('throttle:20,60,player-code');
+    Route::post('enter', [PlayerController::class, 'enter'])->middleware('throttle:40,60,player-enter');
+    Route::post('link', [PlayerController::class, 'link'])->middleware('throttle:40,60,player-link');
+    Route::post('load', [PlayerController::class, 'load'])->middleware('throttle:120,1,player-load');
+    Route::post('save', [PlayerController::class, 'save'])->middleware('throttle:120,1,player-save');
+    Route::post('leave', [PlayerController::class, 'leave'])->middleware('throttle:40,60,player-leave');
 });
 
 // Slipwind with friends: the players' games are introduced here, then connect to each other directly. The last part of each
