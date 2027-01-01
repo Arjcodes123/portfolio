@@ -67,12 +67,29 @@ class SlipwindShop
         }
 
         $order->update(['status' => 'approved', 'txn_id' => $txn, 'code' => $code, 'note' => null, 'decided_at' => now()]);
+        self::sendUnlock($order);
+    }
 
+    /** The second half of the emailed link. It is never shown on a page, so it proves that the email was read. */
+    public static function mailKey(SlipwindOrder $order): string
+    {
+        return substr(hash_hmac('sha256', 'order mail '.$order->token, (string) config('app.key')), 0, 32);
+    }
+
+    /** Tells the buyer that the payment is approved, and notes when that email left. Says whether it did. */
+    public static function sendUnlock(SlipwindOrder $order): bool
+    {
         $game = Games::get($order->game);
-        self::mail($order->email, "Your {$game['name']} full game is unlocked", "Your payment is confirmed. Thank you.\n\n"
-            ."Open this link on the device you want to play on, and the full game unlocks by itself:\n"
-            .rtrim(url('/'), '/').$game['play'].'?unlock='.$order->token."\n\n"
-            ."Keep this email. The same link opens the full game again on any phone or computer, or after you clear your browser.\n");
+        $sent = self::mail($order->email, "Payment approved: your {$game['name']} full game is open", "Your payment is approved. Thank you.\n\n"
+            ."Open this link on the device you want to play on. The full game opens by itself:\n"
+            .rtrim(url('/'), '/').$game['play'].'?unlock='.$order->token.'&mail='.self::mailKey($order)."\n\n"
+            ."Your purchase belongs to this email address. On any other phone or computer, choose \"I already paid\" in the game and type {$order->email}.\n\n"
+            ."The link signs in to your game, so do not share it.\n");
+        if ($sent) {
+            $order->update(['mailed_at' => now()]);
+        }
+
+        return $sent;
     }
 
     public static function reject(SlipwindOrder $order, string $why): void
@@ -95,12 +112,16 @@ class SlipwindShop
     }
 
     /** A mail that fails must not lose an order: it is logged, and the order page still shows the state. */
-    private static function mail(string $to, string $subject, string $text): void
+    private static function mail(string $to, string $subject, string $text): bool
     {
         try {
             Mail::raw($text, fn ($m) => $m->to($to)->subject($subject));
+
+            return true;
         } catch (Throwable $e) {
             report($e);
+
+            return false;
         }
     }
 }

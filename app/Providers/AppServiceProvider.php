@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Mail\HostingerMailTransport;
 use App\Mail\PhpMailTransport;
 use App\Support\GeoCountry;
 use App\Support\Installer;
@@ -21,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
         Model::preventLazyLoading(! $this->app->isProduction());
 
         // Password reset and other admin mail goes out through the server's own mail(), from arj@arjcodes.com.
-        Mail::extend('phpmail', fn () => new PhpMailTransport((string) config('mail.from.address')));
+        Mail::extend('phpmail', fn () => HostingerMailTransport::make(new PhpMailTransport((string) config('mail.from.address'))));
 
         // No SSH on this host: the first web request after a deploy runs new migrations and makes sure the
         // admin account exists. Tests set up their own database.

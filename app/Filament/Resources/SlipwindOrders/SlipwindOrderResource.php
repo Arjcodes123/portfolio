@@ -59,6 +59,8 @@ class SlipwindOrderResource extends Resource
                     'approved' => 'success', 'rejected' => 'danger', default => 'warning',
                 }),
                 TextColumn::make('txn_id')->label('Transaction ID')->searchable()->placeholder('-'),
+                TextColumn::make('mailed_at')->label('Buyer told')->dateTime('M j, H:i')->timezone('Asia/Karachi')
+                    ->placeholder(fn (SlipwindOrder $r): string => $r->status === 'approved' ? 'Email not sent' : '-'),
                 TextColumn::make('created_at')->label('Sent')->dateTime('M j, H:i')->timezone('Asia/Karachi'),
             ])
             ->recordActions([
@@ -80,8 +82,20 @@ class SlipwindOrderResource extends Resource
                             Notification::make()->danger()->title($e->getMessage())->persistent()->send();
                             $action->halt();
                         }
-                        Notification::make()->success()->title('Approved. The buyer has been emailed.')->send();
+                        $r->mailed_at
+                            ? Notification::make()->success()->title('Approved. The buyer has been emailed.')->send()
+                            : Notification::make()->warning()->title('Approved, but the email did not go out. Press Send again in a minute.')->persistent()->send();
                     }),
+                Action::make('again')
+                    ->label('Send again')
+                    ->icon(Heroicon::OutlinedEnvelope)
+                    ->visible(fn (SlipwindOrder $r): bool => $r->status === 'approved')
+                    ->requiresConfirmation()
+                    ->modalHeading('Send the approval email again?')
+                    ->modalDescription(fn (SlipwindOrder $r): string => "It goes to {$r->email}.")
+                    ->action(fn (SlipwindOrder $r) => SlipwindShop::sendUnlock($r)
+                        ? Notification::make()->success()->title('Sent.')->send()
+                        : Notification::make()->danger()->title('The email did not go out. Try again in a minute.')->send()),
                 Action::make('reject')
                     ->color('danger')
                     ->icon(Heroicon::OutlinedXMark)
