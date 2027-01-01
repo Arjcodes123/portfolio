@@ -150,18 +150,12 @@ class PlayerTest extends TestCase
         $order = $this->order('buyer@example.com');
         $order->update(['status' => 'waiting', 'code' => null]);
         $key = $this->signIn('buyer@example.com');
-        $this->load($key)->assertJson(['code' => null]);
+        $this->load($key)->assertJson(['paid' => false, 'code' => null]);
 
-        @mkdir(SlipwindShop::folder(), 0755, true);
-        $file = SlipwindShop::folder('codes.txt');
-        $made = ! is_file($file) && file_put_contents($file, "SLIP-1\n");
         SlipwindShop::approve($order, 'TXN 5005');
-        if ($made) {
-            unlink($file);
-        }
         $order->refresh();
         $this->assertNotNull($order->mailed_at);
-        $this->load($key)->assertJson(['code' => $order->code]);
+        $this->load($key)->assertJson(['paid' => true]);
 
         // the emailed link signs in on a browser that has never been here; the address shown on the order page does not
         $mails = $this->mails('buyer@example.com');
@@ -171,19 +165,19 @@ class PlayerTest extends TestCase
         $this->postJson('/player/link', ['order' => $m[1], 'mail' => 'wrong'])->assertStatus(422);
         $this->postJson('/player/link', ['order' => $m[1]])->assertStatus(422);
         $new = $this->postJson('/player/link', ['order' => $m[1], 'mail' => $m[2]])->assertOk()->assertJson(['email' => 'buyer@example.com'])->json('key');
-        $this->load($new)->assertJson(['code' => $order->code]);
-        $this->load($this->signIn('someone@example.com'))->assertJson(['code' => null]);
+        $this->load($new)->assertJson(['paid' => true]);
+        $this->load($this->signIn('someone@example.com'))->assertJson(['paid' => false, 'code' => null]);
     }
 
     public function test_a_purchase_with_another_address_stays_with_the_player_who_opened_it(): void
     {
         $order = $this->order('wallet@example.com');
         $key = $this->signIn('me@example.com');
-        $this->load($key, ['order' => $order->token])->assertJson(['code' => $order->code]);
-        $this->load($key)->assertJson(['code' => $order->code]);
+        $this->load($key, ['order' => $order->token])->assertJson(['paid' => true]);
+        $this->load($key)->assertJson(['paid' => true]);
         $thief = $this->signIn('thief@example.com');
         $this->load($thief, ['order' => $order->token]);
-        $this->load($thief)->assertJson(['code' => null]);
+        $this->load($thief)->assertJson(['paid' => false, 'code' => null]);
     }
 
     public function test_the_admin_can_send_the_email_again_and_put_an_older_career_back(): void

@@ -64,7 +64,7 @@ class SlipwindController extends Controller
         $order = SlipwindOrder::query()->where('token', $token)->first();
 
         return response()->json(
-            ['status' => $order->status ?? 'unknown', 'code' => $order && $order->status === 'approved' ? $order->code : null],
+            ['status' => $order->status ?? 'unknown', 'paid' => $order?->status === 'approved', 'code' => $order && $order->status === 'approved' ? $order->code : null],
             200,
             ['Cache-Control' => 'no-store'],
         );

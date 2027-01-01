@@ -27,7 +27,7 @@
   function tell(s) { last = s; if (listener) listener(JSON.stringify(s)); }
   function state(kind, j) {
     j = j || {};
-    return { kind: kind, email: me ? me.email : '', code: j.code || '', save: j.save || null, rev: j.rev || 0, forced: (j.forced || 0) > (mine() ? mark.rev || 0 : 0),
+    return { kind: kind, email: me ? me.email : '', code: j.code || '', paid: !!(j.paid || j.code), save: j.save || null, rev: j.rev || 0, forced: (j.forced || 0) > (mine() ? mark.rev || 0 : 0),
       base: mine() ? mark.rev || 0 : 0, progress: j.progress || 0, other: !!(me && mark.email && mark.email !== me.email) };
   }
   function signedOut(why) { me = null; write('arj_player', null); tell(state(why)); }
@@ -112,7 +112,7 @@
   }
   function done(why) {
     if (!me || !last || last.kind === 'offline') { account(); return; }
-    var paid = last.code ? 'Your full game is open.' : why === 'paid' ? 'No approved payment with this address yet. If you have just paid, wait for the approval email. If you paid with another address, sign out and use that one.' : '';
+    var paid = last.paid ? 'Your full game is open.' : why === 'paid' ? 'No approved payment with this address yet. If you have just paid, wait for the approval email. If you paid with another address, sign out and use that one.' : '';
     foot(sheet('You are in', ['Your career is kept under ' + me.email + '. Use the same address on any other device.', paid]), 'Play', 'Sign out', function () { shut(); }).addEventListener('click', out);
   }
   function account() {
