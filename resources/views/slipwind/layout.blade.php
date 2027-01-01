@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>@yield('title') | Slipwind</title>
+<title>@yield('title') | {{ $game['name'] }}</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 <style>
   .pay { max-width: 640px; padding-top: clamp(40px, 7vh, 80px); padding-bottom: 80px; }
   .pay h1 { margin: 0 0 14px; }
@@ -22,7 +22,7 @@
 <body>
 <main class="shell pay">
   @yield('body')
-  <p style="margin-top:36px"><a href="/slipwind.html">About Slipwind</a> &nbsp; <a href="/play/slipwind/index.html">Back to the game</a> &nbsp; <a href="/privacy.html">Privacy</a></p>
+  <p style="margin-top:36px"><a href="{{ $game['page'] }}">About {{ $game['name'] }}</a> &nbsp; <a href="{{ $game['play'] }}">Back to the game</a> &nbsp; <a href="/privacy.html">Privacy</a></p>
 </main>
 @yield('scripts')
 </body>

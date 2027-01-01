@@ -11,12 +11,13 @@
   gtag('js', new Date());
 </script>
 <title>Slipwind, a motorbike racing game</title>
-<meta name="description" content="Play Slipwind, a motorbike racing game, free in your browser. Unlock every circuit and bike for Rs 200.">
+<meta name="description" content="Play Slipwind, a motorbike racing game, free in your browser. Unlock every circuit and bike for [[price:slipwind]].">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/games.css?v=1">
 <meta property="og:image" content="https://arjcodes.com/assets/share.png">
 </head>
 <body>
@@ -28,6 +29,7 @@
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="work.html">Work</a>
+      <a href="games.html">Games</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a class="nav-cta" href="contact.html">Taking work</a>
@@ -38,7 +40,7 @@
 <main id="main">
 
   <section class="shell" style="padding-top:clamp(48px,8vh,96px);padding-bottom:clamp(40px,6vh,64px)">
-    <span class="tag mask" data-open><span>A game</span></span>
+    <a class="gp-back" href="/games.html">All games</a>
     <h1 class="display h-xl mask" data-open style="margin:22px 0 26px;max-width:14ch">
       <span>Slipwind. Ride it <em>now</em>.</span>
     </h1>
@@ -47,8 +49,8 @@
       earn coins and build a better bike. No download and no adverts.
     </p>
     <p class="rise" data-open style="margin-top:26px">
-      <a class="btn" href="/play/slipwind/index.html">Play free</a>
-      <a class="btn btn-quiet" href="/slipwind/unlock">Full game, Rs 200</a>
+      <a class="btn btn-play" href="/play/slipwind/index.html" data-track="Play free: Slipwind"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg> Play free</a>
+      <a class="btn btn-quiet" href="/slipwind/unlock">Full game, [[price:slipwind]]</a>
     </p>
     <p class="rise" data-open style="margin-top:16px;color:var(--ink2)">
       Best on a computer with a keyboard. The first load is large, so give it up to half a minute.
@@ -64,7 +66,7 @@
     </div>
     <p class="lede rise">
       Free: the Backroads circuit, its training grounds and quick races on its roads.
-      Rs 200, paid once, unlocks every other circuit, road and bike. You can buy it from inside the game.
+      [[price:slipwind]], paid once, unlocks every other circuit, road and bike. You can buy it from inside the game.
     </p>
     <p class="rise" style="margin-top:26px"><a class="btn" href="/slipwind/unlock">Unlock the full game</a></p>
   </section>

@@ -2,16 +2,16 @@
 @section('title', 'Unlock the full game')
 @section('body')
   <h1 class="display h-md">Unlock the full game</h1>
-  <p class="lede">{{ \App\Support\SlipwindShop::PRICE }}, paid once. Every circuit, road and bike. No adverts.</p>
+  <p class="lede">{{ $game['name'] }}: {{ $game['price'] }}, paid once. {{ $game['full'] }} No adverts.</p>
 
   @if ($pay === '')
     <div class="box">Payments are not open yet. Please check back soon.</div>
   @else
     <div class="box">
-      <strong>1. Send {{ \App\Support\SlipwindShop::PRICE }} to this account</strong>
+      <strong>1. Send {{ $game['price'] }} to this account</strong>
       <p class="details">{{ $pay }}</p>
     </div>
-    <form class="box" method="post" action="/slipwind/unlock" enctype="multipart/form-data">
+    <form class="box" method="post" action="{{ $game['unlock'] }}" enctype="multipart/form-data">
       <strong>2. Send the screenshot here</strong>
       @foreach ($errors_ as $e)<p class="errors">{{ $e }}</p>@endforeach
       <label for="email">Your email</label>
@@ -26,8 +26,8 @@
   <script>
     /* Already sent one from this browser? Offer the way back to it. */
     try {
-      var t = localStorage.getItem('slipwind_order');
-      if (t && /^[A-Za-z0-9]{40}$/.test(t)) document.currentScript.insertAdjacentHTML('beforebegin', '<p><a href="/slipwind/order/' + t + '">See your earlier payment</a></p>');
+      var t = localStorage.getItem(@json($game['slug'].'_order'));
+      if (t && /^[A-Za-z0-9]{40}$/.test(t)) document.currentScript.insertAdjacentHTML('beforebegin', '<p><a href="/' + @json($game['slug'] === 'slipwind' ? 'slipwind' : 'games') + '/order/' + t + '">See your earlier payment</a></p>');
     } catch (e) {}
   </script>
 @endsection

@@ -37,7 +37,7 @@ class Funnels extends Page
         $report = new FunnelReport($this->days);
 
         return [
-            'funnels' => ['Client work' => $report->work(), 'Slipwind' => $report->game()],
+            'funnels' => ['Client work' => $report->work(), 'Slipwind' => $report->game()] + $report->otherGames(),
             'money' => $report->money(),
             'sources' => $report->sources(),
             'gameActions' => $report->gameActions(),
