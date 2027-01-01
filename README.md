@@ -9,7 +9,7 @@ The static version of the site is kept in the `static-site` branch.
 
 | Where | What |
 |---|---|
-| `resources/site/*.html` | The portfolio pages, exactly as designed. Edit them as plain HTML. Each is served at its old address (`/work.html` and so on); `/` is `index.html`. |
+| `resources/site/*.html` | The portfolio pages, exactly as designed. Edit them as plain HTML. Each is served without the ending (`/work`), and the old `/work.html` redirects there for good; `/` is `index.html`. |
 | `public/assets/` | CSS, JavaScript, screenshots and the share image |
 | `public/js/track.js` | Anonymous, cookie-free visit counting, shown in the admin under Visitors |
 | `app/Support/SitePages.php` | Serves the pages, adds the tracker and, once a post is live, a Blog link in the menu |

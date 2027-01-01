@@ -13,22 +13,15 @@ class Games
             'name' => 'Slipwind',
             'price' => SlipwindShop::PRICE,
             'full' => 'Every circuit, road and bike.',
-            'page' => '/slipwind.html',
+            'page' => '/slipwind',
             'unlock' => '/slipwind/unlock',
         ],
         'two-thumb-crab' => [
             'name' => 'Two-Thumb Crab',
             'price' => 'Rs 200',
             'full' => 'All ten beaches and every ghost race.',
-            'page' => '/two-thumb-crab.html',
+            'page' => '/two-thumb-crab',
             'unlock' => '/games/two-thumb-crab/unlock',
-        ],
-        'clatterby-yard' => [
-            'name' => 'Clatterby Yard',
-            'price' => 'Rs 200',
-            'full' => 'All forty yards in five places.',
-            'page' => '/clatterby-yard.html',
-            'unlock' => '/games/clatterby-yard/unlock',
         ],
     ];
 
@@ -37,7 +30,7 @@ class Games
     {
         abort_unless(isset(self::ALL[$slug]), 404);
 
-        return self::ALL[$slug] + ['slug' => $slug, 'play' => '/play/'.$slug.'/index.html'];
+        return self::ALL[$slug] + ['slug' => $slug, 'play' => '/play/'.$slug.'/'];
     }
 
     public static function rupees(string $slug): int

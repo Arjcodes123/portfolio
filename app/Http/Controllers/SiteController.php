@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use App\Support\SitePages;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 /**
@@ -17,12 +18,18 @@ class SiteController extends Controller
         return $this->html(SitePages::render('index'));
     }
 
-    public function page(string $name): Response|RedirectResponse
+    /** Addresses used to end in .html. A permanent redirect hands their place in search results to the new ones. */
+    public function old(Request $request, string $name): RedirectResponse
     {
-        if ($name === 'index') {
-            return redirect('/', 301);
-        }
+        abort_unless(in_array($name, SitePages::PAGES, true), 404);
 
+        $query = (string) $request->server('QUERY_STRING');
+
+        return redirect(SitePages::address($name).($query === '' ? '' : '?'.$query), 301);
+    }
+
+    public function page(string $name): Response
+    {
         abort_unless(in_array($name, SitePages::PAGES, true), 404);
 
         return $this->html(SitePages::render($name));
@@ -49,7 +56,7 @@ class SiteController extends Controller
         $urls = [];
         foreach (SitePages::PAGES as $name) {
             $urls[] = [
-                'loc' => $name === 'index' ? url('/') : url('/'.$name.'.html'),
+                'loc' => url(SitePages::address($name)),
                 'lastmod' => date('Y-m-d', (int) filemtime(SitePages::path($name))),
             ];
         }

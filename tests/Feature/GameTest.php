@@ -27,7 +27,7 @@ class GameTest extends TestCase
         Mail::fake();
         $this->place(public_path('play/slipwind-pay.txt'), "Test bank\n123");
         $this->place(storage_path('app/private/games/two-thumb-crab/codes.txt'), "CRAB-1\nCRAB-2\n");
-        $this->place(storage_path('app/private/games/clatterby-yard/codes.txt'), "YARD-1\n");
+        $this->place(storage_path('app/private/slipwind/codes.txt'), "SLIP-1\n");
     }
 
     protected function tearDown(): void
@@ -56,15 +56,15 @@ class GameTest extends TestCase
 
     public function test_the_catalogue_lists_every_game_with_its_price_and_both_buttons(): void
     {
-        $page = $this->get('/games.html')->assertOk()->assertDontSee('[[price', false);
+        $page = $this->get('/games')->assertOk()->assertDontSee('[[price', false);
         foreach (array_keys(Games::ALL) as $slug) {
             $g = Games::get($slug);
             $page->assertSee($g['name'])->assertSee('href="'.$g['play'].'"', false)->assertSee('href="'.$g['unlock'].'"', false)->assertSee($g['price']);
             $this->get($g['page'])->assertOk()->assertSee($g['price'])->assertDontSee('[[price', false);
             $this->get($g['unlock'])->assertOk()->assertSee($g['name'])->assertSee('Test bank');
         }
-        $this->get('/games')->assertRedirect('/games.html');
-        $this->get('/')->assertSee('games.html', false);
+        $this->get('/games.html')->assertStatus(301)->assertRedirect('/games');
+        $this->get('/')->assertSee('href="/games"', false);
         $this->get('/games/nothing/unlock')->assertNotFound();
         $this->get('/games/nothing/offer')->assertNotFound();
     }
@@ -78,10 +78,10 @@ class GameTest extends TestCase
 
         SlipwindShop::approve($order, 'TXN 1001');
         $this->get('/games/two-thumb-crab/offer?order='.$order->token)->assertJson(['code' => 'CRAB-1']);
-        $this->get('/games/clatterby-yard/offer?order='.$order->token)->assertJson(['code' => null]);
-        $this->get('/games/order/'.$order->token)->assertSee('/play/two-thumb-crab/index.html?unlock='.$order->token, false);
+        $this->get('/games/slipwind/offer?order='.$order->token)->assertJson(['code' => null]);
+        $this->get('/games/order/'.$order->token)->assertSee('/play/two-thumb-crab/?unlock='.$order->token, false);
 
-        $second = $this->buy('clatterby-yard');
+        $second = $this->buy('slipwind');
         try {
             SlipwindShop::approve($second, 'txn-1001');
             $this->fail('One payment opened two games.');
@@ -115,7 +115,7 @@ class GameTest extends TestCase
         $send('phone0001', 'not json')->assertStatus(422);
         $send('../etc', '{}')->assertStatus(422);
         $send('phone0001', '{"a":"'.str_repeat('x', 200_001).'"}')->assertStatus(422);
-        $this->postJson('/games/clatterby-yard/save/'.$order->token, ['device' => 'phone0001', 'save' => '{}'])->assertNotFound();
+        $this->postJson('/games/slipwind/save/'.$order->token, ['device' => 'phone0001', 'save' => '{}'])->assertNotFound();
         $this->postJson('/games/two-thumb-crab/save/'.str_repeat('a', 40), ['device' => 'phone0001', 'save' => '{}'])->assertNotFound();
 
         for ($i = 10; $i < 22; $i++) {
@@ -129,11 +129,11 @@ class GameTest extends TestCase
 
     public function test_the_admin_pages_show_every_game(): void
     {
-        SlipwindShop::approve($this->buy('clatterby-yard'), 'TXN 3003');
+        SlipwindShop::approve($this->buy('slipwind'), 'TXN 3003');
         $admin = User::factory()->create();
         $admin->forceFill(['role' => UserRole::Admin])->save();
         $this->actingAs($admin);
-        $this->get('/admin/slipwind-orders')->assertOk()->assertSee('Clatterby Yard');
+        $this->get('/admin/slipwind-orders')->assertOk()->assertSee('Slipwind');
         $this->get(Funnels::getUrl())->assertOk()->assertSee('Two-Thumb Crab')->assertSee('Game sales: Rs 200');
     }
 }

@@ -42,9 +42,9 @@ class AnalyticsController extends Controller
         }
 
         $data = $input->validated();
-        // Keep addresses as visitors see them (/work.html, /blog/a-post); the home page is always "/".
+        // Keep addresses as visitors see them (/work, /blog/a-post); the home page is always "/".
         $path = '/'.trim((string) parse_url($data['path'], PHP_URL_PATH), '/');
-        $path = in_array($path, ['/index.html', '/index.php'], true) ? '/' : $path;
+        $path = in_array($path, ['/index.html', '/index.php'], true) ? '/' : (string) preg_replace('/\A(\/[a-z0-9-]+)\.html\z/', '$1', $path);
 
         if (str_starts_with($path, '/admin') || str_starts_with($path, '/livewire') || str_starts_with($path, '/app/')) {
             return response()->noContent();

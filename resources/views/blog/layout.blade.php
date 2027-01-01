@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/assets/consent.js?v=2"></script>
+<script src="/assets/consent.js?v=3"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPQWWQJ9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -37,12 +37,12 @@
     <a class="wordmark" href="/">Abdul Rehman <span>Javaid</span></a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="/work.html">Work</a>
-      <a href="/games.html">Games</a>
-      <a href="/about.html">About</a>
+      <a href="/work">Work</a>
+      <a href="/games">Games</a>
+      <a href="/about">About</a>
       <a href="/blog" aria-current="page">Blog</a>
-      <a href="/contact.html">Contact</a>
-      <a class="nav-cta" href="/contact.html">Taking work</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/contact">Taking work</a>
     </nav>
   </div>
 </header>
@@ -59,7 +59,7 @@
       <a href="https://www.linkedin.com/in/arjcodes/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://wa.me/923213033907" target="_blank" rel="noopener">WhatsApp</a>
     </span>
-    <span class="colophon-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><button type="button" data-cookie-settings>Cookie settings</button></span>
+    <span class="colophon-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button type="button" data-cookie-settings>Cookie settings</button></span>
     <span>Hand built. No template, no page builder.</span>
   </div>
 </footer>

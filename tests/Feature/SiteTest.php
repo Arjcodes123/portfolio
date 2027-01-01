@@ -26,13 +26,14 @@ class SiteTest extends TestCase
         SitePages::forget();
     }
 
-    public function test_every_portfolio_page_is_served_at_its_old_address_with_the_tracker(): void
+    public function test_every_portfolio_page_is_served_at_a_clean_address_and_the_old_one_redirects_with_the_tracker(): void
     {
         $this->get('/')->assertOk()->assertSee('I build websites', false)->assertSee('/js/track.js', false);
 
         foreach (SitePages::PAGES as $name) {
             if ($name !== 'index') {
-                $this->get('/'.$name.'.html')->assertOk()->assertSee('/js/track.js', false);
+                $this->get('/'.$name)->assertOk()->assertSee('/js/track.js', false)->assertDontSee('.html"', false);
+                $this->get('/'.$name.'.html?utm_source=x&a=b')->assertStatus(301)->assertRedirect('/'.$name.'?utm_source=x&a=b');
             }
         }
 
@@ -69,7 +70,7 @@ class SiteTest extends TestCase
         $this->get('/blog/draft-one')->assertNotFound();
         $this->get('/blog/later-one')->assertNotFound();
 
-        $this->get('/sitemap.xml')->assertOk()->assertSee($live->url(), false)->assertSee(url('/work.html'), false)->assertDontSee('draft-one');
+        $this->get('/sitemap.xml')->assertOk()->assertSee($live->url(), false)->assertSee(url('/work').'<', false)->assertDontSee('draft-one');
     }
 
     public function test_the_installer_creates_the_admin_once_with_a_password_nobody_knows(): void

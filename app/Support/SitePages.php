@@ -8,7 +8,7 @@ use Throwable;
 
 /**
  * The hand-built portfolio pages, kept as plain HTML files in resources/site so their markup stays exactly as
- * designed. Each one is served at its old address (/work.html and so on). On the way out, two things are added:
+ * designed. Each one is served at a clean address (/work); the old /work.html redirects there for good. On the way out, two things are added:
  * the anonymous visit tracker, and a Blog link in the menu once there is a live post.
  */
 class SitePages
@@ -16,10 +16,16 @@ class SitePages
     /** Page name => last change, for the sitemap. Order is the sitemap order. */
     public const PAGES = [
         'index', 'work', 'case-learning-platforms', 'case-painless-programming', 'case-locovise',
-        'case-kitchen-artisan', 'case-woodmark-kitchen', 'about', 'contact', 'games', 'slipwind', 'two-thumb-crab', 'clatterby-yard', 'privacy', 'terms',
+        'case-kitchen-artisan', 'case-woodmark-kitchen', 'about', 'contact', 'games', 'slipwind', 'two-thumb-crab', 'privacy', 'terms',
     ];
 
     private static ?bool $hasBlog = null;
+
+    /** The address of a page on the site. */
+    public static function address(string $name): string
+    {
+        return $name === 'index' ? '/' : '/'.$name;
+    }
 
     public static function exists(string $name): bool
     {

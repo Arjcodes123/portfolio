@@ -71,7 +71,7 @@ class SlipwindShop
         $game = Games::get($order->game);
         self::mail($order->email, "Your {$game['name']} full game is unlocked", "Your payment is confirmed. Thank you.\n\n"
             ."Open this link on the device you want to play on, and the full game unlocks by itself:\n"
-            .url($game['play']).'?unlock='.$order->token."\n\n"
+            .rtrim(url('/'), '/').$game['play'].'?unlock='.$order->token."\n\n"
             ."Keep this email. The same link opens the full game again on any phone or computer, or after you clear your browser.\n");
     }
 

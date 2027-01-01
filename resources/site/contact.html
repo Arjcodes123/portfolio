@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/assets/consent.js?v=2"></script>
+<script src="/assets/consent.js?v=3"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPQWWQJ9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -24,14 +24,14 @@
 
 <header class="masthead">
   <div class="shell masthead-in">
-    <a class="wordmark" href="index.html">Abdul Rehman <span>Javaid</span></a>
+    <a class="wordmark" href="/">Abdul Rehman <span>Javaid</span></a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="work.html">Work</a>
-      <a href="games.html">Games</a>
-      <a href="about.html">About</a>
-      <a href="contact.html" aria-current="page">Contact</a>
-      <a class="nav-cta" href="contact.html">Taking work</a>
+      <a href="/work">Work</a>
+      <a href="/games">Games</a>
+      <a href="/about">About</a>
+      <a href="/contact" aria-current="page">Contact</a>
+      <a class="nav-cta" href="/contact">Taking work</a>
     </nav>
   </div>
 </header>
@@ -91,7 +91,7 @@
       <h2 class="display h-md rise">Send an enquiry.</h2>
     </div>
     <form class="form rise" method="post" action="/lead">
-          <input type="hidden" name="kind" value="enquiry"><input type="hidden" name="page" value="/contact.html">
+          <input type="hidden" name="kind" value="enquiry"><input type="hidden" name="page" value="/contact">
           <input type="hidden" name="source"><input type="hidden" name="medium"><input type="hidden" name="campaign">
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label>Your name <input type="text" name="name" maxlength="120" autocomplete="name"></label>
@@ -105,7 +105,7 @@
       <label>About the project <textarea name="message" rows="5" maxlength="4000" required></textarea></label>
       <label class="check"><input type="checkbox" name="consent" value="1"> You may also email me news now and then (optional).</label>
       <button class="btn" type="submit" data-track="Enquiry form sent">Send enquiry</button>
-      <p class="form-note">I use this to reply to you. <a href="/privacy.html">Privacy</a></p>
+      <p class="form-note">I use this to reply to you. <a href="/privacy">Privacy</a></p>
     </form>
   </section>
 
@@ -152,7 +152,7 @@
       <a href="https://www.linkedin.com/in/arjcodes/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://wa.me/923213033907" target="_blank" rel="noopener">WhatsApp</a>
     </span>
-    <span class="colophon-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><button type="button" data-cookie-settings>Cookie settings</button></span>
+    <span class="colophon-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button type="button" data-cookie-settings>Cookie settings</button></span>
     <span>Hand built. No template, no page builder.</span>
   </div>
 </footer>
