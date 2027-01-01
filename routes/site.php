@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\GameController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SlipwindController;
@@ -33,6 +34,16 @@ Route::get('slipwind/unlock', [SlipwindController::class, 'form']);
 Route::post('slipwind/unlock', [SlipwindController::class, 'store'])->middleware('throttle:5,60');
 Route::get('slipwind/order/{token}', [SlipwindController::class, 'order'])->where('token', '[A-Za-z0-9]{40}');
 Route::get('slipwind/status/{token}', [SlipwindController::class, 'status'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:60,1');
+
+// The other games are sold the same way. A buyer's progress is kept here too, so it follows them to another device.
+Route::redirect('games', '/games.html', 301);
+Route::get('games/order/{token}', [SlipwindController::class, 'order'])->where('token', '[A-Za-z0-9]{40}');
+Route::prefix('games/{game}')->where(['game' => '[a-z0-9-]+', 'token' => '[A-Za-z0-9]{40}'])->group(function () {
+    Route::get('unlock', [SlipwindController::class, 'form']);
+    Route::post('unlock', [SlipwindController::class, 'store'])->middleware('throttle:5,60');
+    Route::get('offer', [GameController::class, 'offer'])->middleware('throttle:60,1,game-offer');
+    Route::post('save/{token}', [GameController::class, 'save'])->middleware('throttle:60,1,game-save');
+});
 
 // Slipwind with friends: the players' games are introduced here, then connect to each other directly. The last part of each
 // throttle gives these calls a counter of their own. The limits are roomy because a household, or a whole mobile

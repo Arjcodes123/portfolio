@@ -4,6 +4,7 @@ namespace App\Filament\Resources\SlipwindOrders;
 
 use App\Filament\Resources\SlipwindOrders\Pages\ListSlipwindOrders;
 use App\Models\SlipwindOrder;
+use App\Support\Games;
 use App\Support\SlipwindShop;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -17,7 +18,7 @@ use Illuminate\Support\HtmlString;
 use RuntimeException;
 use UnitEnum;
 
-/** Payments for the Slipwind full game: look at the screenshot, type the transaction ID, approve. */
+/** Payments for the full games: look at the screenshot, type the transaction ID, approve. */
 class SlipwindOrderResource extends Resource
 {
     protected static ?string $model = SlipwindOrder::class;
@@ -28,7 +29,7 @@ class SlipwindOrderResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Slipwind payments';
+    protected static ?string $navigationLabel = 'Game payments';
 
     protected static ?string $modelLabel = 'payment';
 
@@ -51,6 +52,7 @@ class SlipwindOrderResource extends Resource
             ->poll('60s')
             ->columns([
                 TextColumn::make('id')->label('Order')->prefix('#'),
+                TextColumn::make('game')->formatStateUsing(fn (string $state): string => Games::ALL[$state]['name'] ?? $state),
                 TextColumn::make('email')->searchable()
                     ->description(fn (SlipwindOrder $r): ?string => ($o = $r->sameShot()) ? "Same screenshot as order #{$o->id}" : null),
                 TextColumn::make('status')->badge()->color(fn (string $state): string => match ($state) {

@@ -18,7 +18,7 @@
         @endforeach
     </div>
 
-    <p class="fn-note">Won work: Rs {{ number_format($money['won']) }}. Slipwind sales: Rs {{ number_format($money['game']) }}.</p>
+    <p class="fn-note">Won work: Rs {{ number_format($money['won']) }}. Game sales: Rs {{ number_format($money['game']) }}.</p>
 
     <div class="fn-two">
         @foreach ($funnels as $name => $steps)

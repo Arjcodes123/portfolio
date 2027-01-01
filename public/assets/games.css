@@ -1,0 +1,74 @@
+/* ---------- games: catalogue cards and the page of each game ---------- */
+.games-top{padding-top:clamp(40px,7vh,84px);padding-bottom:clamp(28px,5vh,52px)}
+.games-top h1{margin:18px 0 22px;max-width:12ch}
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,34px);padding-bottom:clamp(40px,7vh,80px)}
+.game{display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:28px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.game:hover{transform:translateY(-5px);box-shadow:9px 9px 0 var(--ink)}
+.game-pic{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--line)}
+.game-pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.game:hover .game-pic img{transform:scale(1.035)}
+.game-body{display:flex;flex-direction:column;flex:1;gap:12px;padding:clamp(20px,2.4vw,32px)}
+.game-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px}
+.game-head h2,.game-head h3{font:800 clamp(1.6rem,2.7vw,2.3rem)/1.02 var(--display);letter-spacing:-.035em}
+.game-head h2 a:hover,.game-head h3 a:hover{color:var(--blue)}
+.game-price{font:700 1.1rem var(--display);white-space:nowrap}
+.game-price small{font:500 .84rem var(--body);color:var(--ink2);margin-left:4px}
+.game-body p{color:var(--ink2);max-width:46em}
+.game-facts{display:grid;gap:7px;list-style:none;font-size:.95rem;margin-top:2px}
+.game-facts li{display:grid;grid-template-columns:86px 1fr;gap:12px}
+.game-facts b{font-weight:600}
+.game-facts span{color:var(--ink2)}
+.game-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}
+.game-go .btn{padding:14px 22px}
+.btn-play{background:var(--blue)}
+.btn-play:hover{background:var(--ink);box-shadow:0 14px 30px -12px #000}
+.btn-play svg{width:15px;height:15px}
+/* the first game gets the whole row */
+.game-lead{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;background:var(--sun)}
+.game-lead .game-pic{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:2px solid var(--ink)}
+.game-lead .game-body{justify-content:center;gap:16px}
+.game-lead .game-body p,.game-lead .game-facts span,.game-lead .game-price small{color:#3a3416}
+.game-lead .game-go{margin-top:0}
+.game:nth-child(3n+2){background:#FFD9CE}
+.game:nth-child(3n+3){background:#E3F7B4}
+.games-how{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);border-top:2px solid var(--ink);padding-top:30px;margin-bottom:var(--band)}
+.games-how h2{font:800 1.3rem/1.15 var(--display);letter-spacing:-.02em;margin-bottom:8px}
+.games-how p{color:var(--ink2);font-size:.98rem}
+.games-how a{text-decoration:underline;text-underline-offset:3px}
+
+/* home page strip */
+.home-games{padding-block:0 var(--band)}
+.home-games h2{margin:14px 0 20px}
+.home-games .gallery{grid-template-columns:repeat(3,1fr);padding-top:34px;padding-bottom:30px}
+.home-games .tile .game-pic{border:2px solid var(--ink);border-radius:16px}
+.home-games .tile .game-pic img{transition:transform .8s var(--ease)}
+.home-games .tile:hover .game-pic img{transform:scale(1.04)}
+
+/* the page of one game */
+.gp-top{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(26px,4.5vw,70px);align-items:center;padding-top:clamp(36px,6vh,76px);padding-bottom:clamp(36px,6vh,70px)}
+.gp-top h1{margin:16px 0 20px}
+.gp-top .game-pic{border:2px solid var(--ink);border-radius:26px;box-shadow:9px 9px 0 var(--ink)}
+.gp-back{font-weight:600;border-bottom:2px solid var(--ink)}
+.gp-back:hover{color:var(--blue);border-color:var(--blue)}
+.gp-note{margin-top:18px;color:var(--ink2);font-size:.95rem}
+.gp-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gp-shots img{border:2px solid var(--ink);border-radius:18px;width:100%}
+.gp-offer{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.gp-offer>div{border:2px solid var(--ink);border-radius:26px;padding:clamp(22px,3vw,38px);background:#fff;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.gp-offer>div:last-child{background:var(--sun)}
+.gp-offer h3{font:800 1.7rem/1.05 var(--display);letter-spacing:-.03em}
+.gp-offer .cost{font:800 clamp(2.4rem,4.6vw,3.6rem)/1 var(--display);letter-spacing:-.045em}
+.gp-offer ul{padding-left:1.1em;display:grid;gap:6px}
+.gp-offer .btn{margin-top:auto}
+.gp-keys{width:100%;border-collapse:collapse;margin-top:26px;max-width:760px}
+.gp-keys td,.gp-keys th{padding:14px 12px 14px 0;border-bottom:1.5px solid var(--ink);text-align:left;vertical-align:top}
+.gp-keys th{font:600 1rem var(--body);width:30%}
+.gp-keys td{color:var(--ink2)}
+
+@media (max-width:900px){
+  .game-lead,.gp-top{grid-template-columns:1fr}
+  .game-lead .game-pic{aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:2px solid var(--ink)}
+  .games-how{grid-template-columns:1fr}
+}
+@media (max-width:720px){.games-grid,.gp-offer,.gp-shots,.home-games .gallery{grid-template-columns:1fr}.game-go .btn{flex:1 1 auto;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.game,.game:hover,.game:hover .game-pic img{transform:none}}

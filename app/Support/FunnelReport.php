@@ -48,7 +48,7 @@ class FunnelReport
     public function work(): array
     {
         return [
-            ['step' => 'Visited the site (game pages left out)', 'count' => $this->people($this->events('page_view')->where('path', 'not like', '%slipwind%'))],
+            ['step' => 'Visited the site (game pages left out)', 'count' => $this->people($this->events('page_view')->where('path', 'not like', '%slipwind%')->where('path', 'not like', '/play/%')->where('path', 'not like', '/games%')->whereNotIn('path', array_column(Games::ALL, 'page')))],
             ['step' => 'Read work, about, a case study or the blog', 'count' => $this->people($this->events('page_view')->where(function (Builder $q) {
                 foreach (self::WORK_PAGES as $path) {
                     $q->orWhere('path', 'like', $path);
@@ -65,7 +65,7 @@ class FunnelReport
     /** @return list<array{step: string, count: int}> */
     public function game(): array
     {
-        $orders = SlipwindOrder::query()->where('created_at', '>=', $this->from);
+        $orders = SlipwindOrder::query()->where('game', 'slipwind')->where('created_at', '>=', $this->from);
 
         return [
             ['step' => 'Saw the game page', 'count' => $this->people($this->events('page_view')->where('path', '/slipwind.html'))],
@@ -77,14 +77,34 @@ class FunnelReport
         ];
     }
 
+    /** @return array<string, list<array{step: string, count: int}>> the newer games, by name */
+    public function otherGames(): array
+    {
+        $all = [];
+        foreach (Games::ALL as $slug => $game) {
+            if ($slug === 'slipwind') {
+                continue;
+            }
+            $orders = SlipwindOrder::query()->where('game', $slug)->where('created_at', '>=', $this->from);
+            $all[$game['name']] = [
+                ['step' => 'Saw the game page', 'count' => $this->people($this->events('page_view')->where('path', $game['page']))],
+                ['step' => 'Opened the game', 'count' => $this->people($this->events('page_view')->where('path', 'like', '/play/'.$slug.'%'))],
+                ['step' => 'Started playing', 'count' => $this->people($this->events('game')->where('detail', 'like', $slug.':%')->where('detail', '!=', $slug.':full game'))],
+                ['step' => 'Opened the pay page', 'count' => $this->people($this->events('page_view')->where('path', $game['unlock']))],
+                ['step' => 'Sent a payment screenshot', 'count' => (clone $orders)->count()],
+                ['step' => 'Payment approved', 'count' => (clone $orders)->where('status', 'approved')->count()],
+            ];
+        }
+
+        return $all;
+    }
+
     /** @return array{won: int, game: int} rupees */
     public function money(): array
     {
-        $price = (int) preg_replace('/\D/', '', SlipwindShop::PRICE);
-
         return [
             'won' => (int) $this->enquiries()->where('status', 'won')->sum('value'),
-            'game' => $price * SlipwindOrder::query()->where('status', 'approved')->where('decided_at', '>=', $this->from)->count(),
+            'game' => (int) SlipwindOrder::query()->where('status', 'approved')->where('decided_at', '>=', $this->from)->pluck('game')->sum(fn (string $g): int => Games::rupees($g)),
         ];
     }
 

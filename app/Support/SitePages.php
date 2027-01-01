@@ -16,7 +16,7 @@ class SitePages
     /** Page name => last change, for the sitemap. Order is the sitemap order. */
     public const PAGES = [
         'index', 'work', 'case-learning-platforms', 'case-painless-programming', 'case-locovise',
-        'case-kitchen-artisan', 'case-woodmark-kitchen', 'about', 'contact', 'slipwind', 'privacy', 'terms',
+        'case-kitchen-artisan', 'case-woodmark-kitchen', 'about', 'contact', 'games', 'slipwind', 'two-thumb-crab', 'clatterby-yard', 'privacy', 'terms',
     ];
 
     private static ?bool $hasBlog = null;
@@ -33,7 +33,9 @@ class SitePages
 
     public static function render(string $name): string
     {
-        return self::decorate((string) file_get_contents(self::path($name)));
+        // [[price:slipwind]] in a page becomes that game's price, so a price is written in one place only.
+        return self::decorate((string) preg_replace_callback('/\[\[price:([a-z0-9-]+)\]\]/',
+            fn (array $m): string => e(Games::get($m[1])['price']), (string) file_get_contents(self::path($name))));
     }
 
     /**
