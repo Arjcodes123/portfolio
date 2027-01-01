@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
@@ -52,10 +53,21 @@ class Player extends Model
         return $player;
     }
 
-    /** The unlock code of a game this player has paid for, whether it was bought with this address or opened while signed in. */
+    /** Whether this player has paid for a game, with this address or by opening the paid link while signed in. */
+    public function owns(string $game): bool
+    {
+        return $this->paid($game)->exists();
+    }
+
+    /** Purchases from before 2027 also have a code, which copies of the game without internet accept. */
     public function unlockCode(string $game): ?string
     {
+        return $this->paid($game)->whereNotNull('code')->orderBy('id')->value('code');
+    }
+
+    private function paid(string $game): Builder
+    {
         return SlipwindOrder::query()->where('game', $game)->where('status', 'approved')
-            ->where(fn ($q) => $q->where('player_id', $this->getKey())->orWhere('email', $this->email))->orderBy('id')->value('code');
+            ->where(fn ($q) => $q->where('player_id', $this->getKey())->orWhere('email', $this->email));
     }
 }

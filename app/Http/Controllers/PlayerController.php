@@ -121,7 +121,7 @@ class PlayerController extends Controller
     /** What the game needs to know. The save is left out when the device has just sent that very one. */
     private function state(Player $player, string $game, ?Career $career, ?string $sent = null): JsonResponse
     {
-        return $this->yes(['email' => $player->email, 'code' => $player->unlockCode($game), 'rev' => (int) ($career->rev ?? 0), 'forced' => (int) ($career->forced ?? 0),
+        return $this->yes(['email' => $player->email, 'paid' => $player->owns($game), 'code' => $player->unlockCode($game), 'rev' => (int) ($career->rev ?? 0), 'forced' => (int) ($career->forced ?? 0),
             'progress' => (int) ($career->progress ?? 0), 'save' => $career && $career->save !== $sent ? $career->save : null]);
     }
 

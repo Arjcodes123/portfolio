@@ -8,7 +8,7 @@ use RuntimeException;
 use Throwable;
 
 /**
- * Selling the full games by bank transfer. It began with Slipwind and now serves every game in App\Support\Games. The payment details, the alert address and the unlock codes are
+ * Selling the full games by bank transfer. It began with Slipwind and now serves every game in App\Support\Games. The payment details and the alert address are
  * files on the server only, because this repository is public.
  */
 class SlipwindShop
@@ -40,15 +40,7 @@ class SlipwindShop
         return strtoupper((string) preg_replace('/[^A-Za-z0-9]/', '', $id));
     }
 
-    /** @return list<string> codes of one game not yet given to anybody */
-    public static function freeCodes(string $game = 'slipwind'): array
-    {
-        $all = array_values(array_filter(array_map('trim', explode("\n", self::read($game === 'slipwind' ? self::folder('codes.txt') : storage_path('app/private/games/'.basename($game).'/codes.txt'))))));
-
-        return array_values(array_diff($all, SlipwindOrder::query()->whereNotNull('code')->pluck('code')->all()));
-    }
-
-    /** Approves an order. Throws with plain words when it cannot. */
+    /** Approves an order: from then on the game is open for that email address. Throws with plain words when it cannot. */
     public static function approve(SlipwindOrder $order, string $txnId): void
     {
         $txn = self::normaliseTxn($txnId);
@@ -61,12 +53,7 @@ class SlipwindShop
             throw new RuntimeException("Duplicate: that transaction ID already unlocked order #{$used->id} ({$used->email}).");
         }
 
-        $code = $order->code ?: (self::freeCodes($order->game)[0] ?? null);
-        if ($code === null) {
-            throw new RuntimeException('There are no unlock codes left on the server. Nothing was approved.');
-        }
-
-        $order->update(['status' => 'approved', 'txn_id' => $txn, 'code' => $code, 'note' => null, 'decided_at' => now()]);
+        $order->update(['status' => 'approved', 'txn_id' => $txn, 'note' => null, 'decided_at' => now()]);
         self::sendUnlock($order);
     }
 

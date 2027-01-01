@@ -26,8 +26,6 @@ class GameTest extends TestCase
         parent::setUp();
         Mail::fake();
         $this->place(public_path('play/slipwind-pay.txt'), "Test bank\n123");
-        $this->place(storage_path('app/private/games/two-thumb-crab/codes.txt'), "CRAB-1\nCRAB-2\n");
-        $this->place(storage_path('app/private/slipwind/codes.txt'), "SLIP-1\n");
     }
 
     protected function tearDown(): void
@@ -74,11 +72,11 @@ class GameTest extends TestCase
         $order = $this->buy('two-thumb-crab');
         $this->assertSame('two-thumb-crab', $order->game);
         $this->get('/games/order/'.$order->token)->assertOk()->assertSee('two-thumb-crab_order', false)->assertSee('About Two-Thumb Crab');
-        $this->get('/games/two-thumb-crab/offer?order='.$order->token)->assertJson(['price' => 'Rs 200', 'code' => null, 'saves' => []]);
+        $this->get('/games/two-thumb-crab/offer?order='.$order->token)->assertJson(['price' => 'Rs 200', 'paid' => false, 'saves' => []]);
 
         SlipwindShop::approve($order, 'TXN 1001');
-        $this->get('/games/two-thumb-crab/offer?order='.$order->token)->assertJson(['code' => 'CRAB-1']);
-        $this->get('/games/slipwind/offer?order='.$order->token)->assertJson(['code' => null]);
+        $this->get('/games/two-thumb-crab/offer?order='.$order->token)->assertJson(['paid' => true]);
+        $this->get('/games/slipwind/offer?order='.$order->token)->assertJson(['paid' => false]);
         $this->get('/games/order/'.$order->token)->assertSee('/play/two-thumb-crab/?unlock='.$order->token, false);
 
         $second = $this->buy('slipwind');
@@ -96,7 +94,7 @@ class GameTest extends TestCase
         $this->assertSame('slipwind', $order->game);
         $this->assertStringContainsString('/slipwind/order/', SlipwindShop::link($order));
         $this->get('/slipwind/order/'.$order->token)->assertOk()->assertSee('slipwind_order', false);
-        $this->get('/slipwind/status/'.$order->token)->assertJson(['status' => 'waiting', 'code' => null]);
+        $this->get('/slipwind/status/'.$order->token)->assertJson(['status' => 'waiting', 'paid' => false]);
     }
 
     public function test_a_buyers_progress_is_kept_for_each_device_and_nobody_elses_is(): void

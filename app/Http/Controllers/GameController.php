@@ -8,7 +8,7 @@ use App\Support\Games;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** What the games themselves ask the site for: the price, a buyer's unlock code, and a buyer's progress. No sessions or cookies. */
+/** What the games themselves ask the site for: the price, whether an order is paid, and a buyer's progress. No sessions or cookies. */
 class GameController extends Controller
 {
     private const DEVICES = 8;
@@ -21,6 +21,7 @@ class GameController extends Controller
 
         return response()->json([
             'price' => Games::get($game)['price'],
+            'paid' => $order !== null,
             'code' => $order?->code,
             'saves' => $order ? GameSave::query()->where('order_id', $order->getKey())->latest('updated_at')->pluck('save')->all() : [],
         ], 200, ['Cache-Control' => 'no-store']);
